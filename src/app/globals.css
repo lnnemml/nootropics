@@ -14,6 +14,8 @@
   --color-border:        rgba(46, 58, 60, 0.15);
   --color-accent:        #1E9C78;
   --color-accent-bright: #14B089;
+  /* Bento tile surface (ADR 0025) */
+  --color-tile:          #FFFFFF;
 
   /* Fonts */
   --font-sans: var(--font-space-grotesk);
@@ -27,6 +29,10 @@
   --radius-xl:   3px;
   --radius-2xl:  3px;
   --radius-3xl:  3px;
+
+  /* Public-site radii (ADR 0025) — admin keeps the sharp scale above */
+  --radius-card:    16px;
+  --radius-control: 10px;
 }
 
 /* Dark mode color overrides */
@@ -38,6 +44,9 @@
   --color-ink:       #FAFAF7;
   --color-secondary: rgba(250, 250, 247, 0.6);
   --color-border:    rgba(250, 250, 247, 0.18);
+  --color-tile:      #131717;
+  /* Native controls, scrollbars and the Google Places widget follow the theme */
+  color-scheme: dark;
 }
 
 body {
@@ -45,7 +54,53 @@ body {
   color: var(--color-primary);
 }
 
-/* Google Places Web Component — match our Field design system */
+/* ─── Dark Bento motion & surfaces (ADR 0025) ─────────────────────── */
+
+.glow-radial {
+  background: radial-gradient(circle, rgba(20,176,137,0.34) 0%, rgba(20,176,137,0) 65%);
+}
+
+.glow-corner {
+  background-image: radial-gradient(120% 90% at 100% 0%, rgba(20,176,137,0.2) 0%, rgba(20,176,137,0) 55%);
+}
+
+@keyframes nd-ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@keyframes nd-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(20,176,137,0.55) }
+  70%  { box-shadow: 0 0 0 12px rgba(20,176,137,0) }
+  100% { box-shadow: 0 0 0 0 rgba(20,176,137,0) }
+}
+@keyframes nd-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg) }
+  50%      { transform: translateY(-12px) rotate(-1deg) }
+}
+@keyframes nd-draw { from { stroke-dashoffset: 1400 } to { stroke-dashoffset: 0 } }
+@keyframes nd-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes nd-cell { from { opacity: 0; transform: scale(0.4) } to { opacity: 1; transform: none } }
+
+.ticker-track { display: flex; width: max-content; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation: nd-ticker 40s linear infinite; }
+  .anim-pulse   { animation: nd-pulse 2.2s infinite; }
+  .anim-bob     { animation: nd-bob 6s ease-in-out infinite; }
+  .anim-draw    { stroke-dasharray: 1400; animation: nd-draw 2.4s ease-out both; }
+  .anim-fade    { animation: nd-fade 1.2s ease-out both; }
+  .anim-cell    { animation: nd-cell 0.5s cubic-bezier(.2,.7,.2,1) both; }
+  .anim-path    { transition: d 0.8s cubic-bezier(.4,0,.2,1); }
+  .tile-lift    { transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+  .tile-lift:hover { transform: translateY(-4px); }
+}
+
+/* Google Places Web Component — match our Field design system.
+   The current element is <gmp-place-autocomplete>; it themes itself from color-scheme. */
+gmp-place-autocomplete {
+  width: 100%;
+  color-scheme: light;
+}
+.dark gmp-place-autocomplete {
+  color-scheme: dark;
+}
 gmp-placeautocomplete {
   width: 100%;
 }

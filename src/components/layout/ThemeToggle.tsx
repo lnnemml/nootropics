@@ -31,11 +31,8 @@ export function ThemeToggle() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    const isDark =
-      stored === "dark" ||
-      (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    setDark(isDark);
+    // The inline script in the root layout already decided the theme; mirror it.
+    setDark(document.documentElement.classList.contains("dark"));
     setMounted(true);
   }, []);
 

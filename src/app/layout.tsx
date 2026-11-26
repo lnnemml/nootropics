@@ -39,10 +39,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-page text-primary">
         <GoogleTagManagerNoscript />
-        {/* Runs synchronously before body renders — prevents dark-mode flash */}
+        {/* Runs synchronously before body renders — prevents dark-mode flash.
+            Public site defaults to dark (ADR 0025); /go, /admin and /partner keep following the OS setting. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');var legacy=/^\\/(go|admin|partner)/.test(location.pathname);if(t==='dark'||(t!=='light'&&(!legacy||window.matchMedia('(prefers-color-scheme: dark)').matches))){document.documentElement.classList.add('dark')}}catch(e){}})()`,
           }}
         />
         <CustomerSessionProvider>
