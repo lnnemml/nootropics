@@ -35,6 +35,8 @@ export function ProductHero({
 }: ProductHeroProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [imageIdx, setImageIdx] = useState(0);
+  // Fade only when the shopper switches images, never on first paint (keeps LCP immediate)
+  const [switched, setSwitched] = useState(false);
   const selected = quantityOptions[selectedIdx];
   const image = images[imageIdx];
 
@@ -52,7 +54,7 @@ export function ProductHero({
                 alt={image.alt}
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"
-                className="anim-fade object-contain"
+                className={`object-contain ${switched ? "anim-fade" : ""}`}
                 preload
               />
             </div>
@@ -64,7 +66,10 @@ export function ProductHero({
                     <button
                       key={img.src}
                       type="button"
-                      onClick={() => setImageIdx(i)}
+                      onClick={() => {
+                        setImageIdx(i);
+                        setSwitched(true);
+                      }}
                       aria-label={`Show image ${i + 1}: ${img.alt}`}
                       aria-pressed={isActive}
                       className={[
