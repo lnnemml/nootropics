@@ -101,9 +101,9 @@ export default async function ArticlePage({ params }: Props) {
             [&_li]:font-sans [&_li]:text-[16px] [&_li]:leading-[1.75]
             [&_li]:text-primary [&_li]:mb-1
             [&_code]:font-mono [&_code]:text-[13px] [&_code]:bg-raised
-            [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-[2px]
+            [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-control
             [&_code]:text-ink
-            [&_pre]:bg-raised [&_pre]:rounded-[2px] [&_pre]:p-4
+            [&_pre]:bg-raised [&_pre]:rounded-control [&_pre]:p-4
             [&_pre]:mb-5 [&_pre]:overflow-x-auto
             [&_pre_code]:bg-transparent [&_pre_code]:px-0 [&_pre_code]:py-0
             [&_hr]:border-border [&_hr]:my-10

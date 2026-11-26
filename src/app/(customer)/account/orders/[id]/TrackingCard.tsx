@@ -24,7 +24,7 @@ export function TrackingCard({
   }
 
   return (
-    <div className="mt-4 border border-border rounded-[2px] bg-card p-5">
+    <div className="mt-4 border border-border rounded-card bg-tile p-5">
       <p className="font-mono text-[10px] text-ink/40 uppercase tracking-widest mb-4">
         Shipment tracking
       </p>

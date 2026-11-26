@@ -20,7 +20,7 @@ export default function CartPage() {
         </p>
         <Link
           href="/products/neurodrive"
-          className="mt-6 inline-block rounded border border-border px-5 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-primary transition-colors hover:border-accent hover:text-accent"
+          className="mt-6 inline-block rounded-control border border-border px-5 py-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-primary transition-colors hover:border-accent hover:text-accent"
         >
           {"View NeuroDrive →"}
         </Link>
@@ -50,7 +50,7 @@ export default function CartPage() {
                 <button
                   onClick={() => setQty(slug, qty - 1)}
                   aria-label="Decrease quantity"
-                  className="flex h-6 w-6 items-center justify-center rounded border border-border font-mono text-[13px] text-secondary transition-colors hover:border-accent hover:text-accent"
+                  className="flex h-6 w-6 items-center justify-center rounded-control border border-border font-mono text-[13px] text-secondary transition-colors hover:border-accent hover:text-accent"
                 >
                   {"−"}
                 </button>
@@ -60,7 +60,7 @@ export default function CartPage() {
                 <button
                   onClick={() => setQty(slug, qty + 1)}
                   aria-label="Increase quantity"
-                  className="flex h-6 w-6 items-center justify-center rounded border border-border font-mono text-[13px] text-secondary transition-colors hover:border-accent hover:text-accent"
+                  className="flex h-6 w-6 items-center justify-center rounded-control border border-border font-mono text-[13px] text-secondary transition-colors hover:border-accent hover:text-accent"
                 >
                   {"+"}
                 </button>
@@ -85,7 +85,7 @@ export default function CartPage() {
         </p>
         <Link
           href="/checkout"
-          className="mt-4 inline-block rounded border border-border px-6 py-3 font-mono text-[12px] uppercase tracking-[0.12em] text-primary transition-colors hover:border-accent hover:text-accent"
+          className="mt-4 inline-block rounded-control border border-border px-6 py-3 font-mono text-[12px] uppercase tracking-[0.12em] text-primary transition-colors hover:border-accent hover:text-accent"
         >
           {"Proceed to checkout →"}
         </Link>

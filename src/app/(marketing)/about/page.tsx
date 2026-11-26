@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { Tile } from "@/components/ui/Tile";
+import { Button } from "@/components/ui/Button";
+import { Pill } from "@/components/ui/Pill";
 import { ContrastCardPair } from "@/components/ui/ContrastCardPair";
 import { PrincipleGrid } from "@/components/ui/PrincipleGrid";
 
@@ -74,28 +76,18 @@ export default function AboutPage() {
       />
 
       {/* Section 4 — Closing CTA */}
-      <section className="bg-raised py-[72px] md:py-[88px]">
-        <Container>
-          <div className="max-w-[540px]">
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
-              Release 01
-            </p>
-
-            <h2 className="mb-4 font-sans font-semibold leading-[1.1] tracking-[-0.02em] text-ink text-[24px] md:text-[clamp(28px,2.5vw,34px)]">
+      <section>
+        <Container size="wide">
+          <Tile variant="photo" image="/go/hero-1.png" shade="left" lift={false} className="flex flex-col items-start gap-4 px-7 py-16 md:px-12 md:py-20">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-bright">{"Release 01"}</p>
+            <h2 className="max-w-[560px] font-sans font-semibold leading-[1.02] tracking-[-0.035em] text-[34px] md:text-[clamp(40px,4vw,56px)]">
               {"See the standard applied."}
             </h2>
-
-            <p className="mb-7 font-sans text-[15px] leading-relaxed text-secondary">
+            <p className="max-w-[480px] font-sans text-[16px] leading-relaxed opacity-85">
               {"NeuroDrive is the first product to clear the NORA bar — mechanism named, trial cited. Everything that follows gets evaluated the same way."}
             </p>
-
-            <Link
-              href="/products/neurodrive"
-              className="inline-block rounded-[2px] bg-ink px-6 py-3 font-sans text-[15px] font-medium text-page transition-opacity hover:opacity-80"
-            >
-              {"View NeuroDrive →"}
-            </Link>
-          </div>
+            <Button href="/products/neurodrive" size="lg" className="mt-2">{"View NeuroDrive →"}</Button>
+          </Tile>
         </Container>
       </section>
     </>

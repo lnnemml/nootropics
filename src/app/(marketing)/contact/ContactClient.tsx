@@ -22,7 +22,7 @@ function Field({ label, id, ...props }: InputProps) {
       </label>
       <input
         id={id}
-        className="border border-border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors"
+        className="border border-border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors"
         {...props}
       />
     </div>
@@ -45,7 +45,7 @@ function TextArea({ label, id, ...props }: TextAreaProps) {
       </label>
       <textarea
         id={id}
-        className="border border-border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors resize-none"
+        className="border border-border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors resize-none"
         {...props}
       />
     </div>
@@ -69,7 +69,7 @@ function Select({ label, id, children, ...props }: SelectProps) {
       </label>
       <select
         id={id}
-        className="border border-border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary focus:outline-none focus:border-accent transition-colors"
+        className="border border-border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary focus:outline-none focus:border-accent transition-colors"
         {...props}
       >
         {children}
@@ -258,7 +258,7 @@ export function ContactClient() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-[2px] bg-ink px-6 py-3 font-sans text-[15px] font-medium text-page transition-opacity hover:opacity-80"
+                  className="w-full rounded-control bg-accent-bright px-6 py-3 font-sans text-[15px] text-[#0A0A0A] transition-[filter] hover:brightness-110 font-semibold"
                 >
                   {"Send message →"}
                 </button>

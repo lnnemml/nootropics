@@ -25,19 +25,19 @@ export default async function ResetPasswordTokenPage({
           <input
             name="password" type="password" placeholder="New password"
             required autoComplete="new-password"
-            className="border border-border bg-card text-ink font-mono text-sm px-4 py-3 rounded-[2px] outline-none focus:border-ink"
+            className="border border-border bg-tile text-ink font-mono text-sm px-4 py-3 rounded-control outline-none focus:border-ink"
           />
           <input
             name="confirm" type="password" placeholder="Confirm new password"
             required autoComplete="new-password"
-            className="border border-border bg-card text-ink font-mono text-sm px-4 py-3 rounded-[2px] outline-none focus:border-ink"
+            className="border border-border bg-tile text-ink font-mono text-sm px-4 py-3 rounded-control outline-none focus:border-ink"
           />
           {error && (
             <p className="font-mono text-xs text-red-500">{decodeURIComponent(error)}</p>
           )}
           <button
             type="submit"
-            className="bg-ink text-page font-mono text-sm py-3 rounded-[2px] hover:opacity-90 transition-opacity"
+            className="bg-accent-bright text-[#0A0A0A] font-mono text-sm py-3 rounded-control hover:brightness-110 transition-[filter] font-semibold"
           >
             Set new password →
           </button>

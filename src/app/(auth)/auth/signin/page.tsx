@@ -80,7 +80,7 @@ export default async function SignInPage({
       ? "bg-accent/10 text-accent border border-accent/20"
       : banner?.type === "error"
       ? "bg-red-50 text-red-600 border border-red-200 dark:bg-red-950 dark:text-red-400 dark:border-red-900"
-      : "bg-card border border-border text-secondary";
+      : "bg-tile border border-border text-secondary";
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-page">
@@ -100,14 +100,14 @@ export default async function SignInPage({
 
         {/* Status banner */}
         {banner && (
-          <p className={`font-mono text-xs px-3 py-2.5 rounded-[2px] mb-5 leading-relaxed ${bannerClass}`}>
+          <p className={`font-mono text-xs px-3 py-2.5 rounded-control mb-5 leading-relaxed ${bannerClass}`}>
             {banner.message}
           </p>
         )}
 
         {/* Unverified email — resend form */}
         {error === "EMAIL_NOT_VERIFIED" && (
-          <div className="mb-5 p-3 border border-border rounded-[2px] bg-card">
+          <div className="mb-5 p-3 border border-border rounded-control bg-tile">
             <p className="font-mono text-xs text-secondary mb-3 leading-relaxed">
               Please verify your email before signing in. Didn&apos;t receive it?
             </p>
@@ -137,7 +137,7 @@ export default async function SignInPage({
             defaultValue={emailParam ?? ""}
             required
             autoComplete="email"
-            className="border border-border bg-card text-ink font-mono text-sm px-4 py-3 rounded-[2px] outline-none focus:border-ink"
+            className="border border-border bg-tile text-ink font-mono text-sm px-4 py-3 rounded-control outline-none focus:border-ink"
           />
           <div className="flex flex-col gap-1">
             <input
@@ -146,7 +146,7 @@ export default async function SignInPage({
               placeholder="Password"
               required
               autoComplete="current-password"
-              className="border border-border bg-card text-ink font-mono text-sm px-4 py-3 rounded-[2px] outline-none focus:border-ink"
+              className="border border-border bg-tile text-ink font-mono text-sm px-4 py-3 rounded-control outline-none focus:border-ink"
             />
             <div className="flex justify-end">
               <Link
@@ -164,7 +164,7 @@ export default async function SignInPage({
           )}
           <button
             type="submit"
-            className="bg-ink text-page font-mono text-sm py-3 rounded-[2px] hover:opacity-90 transition-opacity"
+            className="bg-accent-bright text-[#0A0A0A] font-mono text-sm py-3 rounded-control hover:brightness-110 transition-[filter] font-semibold"
           >
             Sign in →
           </button>

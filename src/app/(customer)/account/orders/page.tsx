@@ -34,9 +34,9 @@ export default async function OrdersPage() {
         </p>
       </div>
 
-      <div className="border border-border rounded-[2px] overflow-hidden">
+      <div className="border border-border rounded-control overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="bg-card border-b border-border">
+          <thead className="bg-tile border-b border-border">
             <tr>
               {["Order", "Date", "Product", "Payment", "Total", "Status"].map(
                 (h) => (
@@ -54,7 +54,7 @@ export default async function OrdersPage() {
             {allOrders.map((order) => (
               <tr
                 key={order.id}
-                className="border-b border-border last:border-0 hover:bg-card/50 transition-colors"
+                className="border-b border-border last:border-0 hover:bg-tile/50 transition-colors"
               >
                 <td className="px-4 py-3">
                   <Link

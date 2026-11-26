@@ -104,7 +104,7 @@ export function AccountButton() {
       <Link
         href="/account"
         aria-label="My account"
-        className="relative flex h-7 w-7 items-center justify-center rounded text-secondary transition-colors hover:text-primary"
+        className="relative flex h-7 w-7 items-center justify-center rounded-control text-secondary transition-colors hover:text-primary"
       >
         <UserIcon />
         <span className="pointer-events-none absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-accent" />
@@ -120,7 +120,7 @@ export function AccountButton() {
         aria-label="Sign in"
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="flex h-7 w-7 items-center justify-center rounded text-secondary transition-colors hover:text-primary"
+        className="flex h-7 w-7 items-center justify-center rounded-control text-secondary transition-colors hover:text-primary"
       >
         <UserIcon />
       </button>
@@ -129,7 +129,7 @@ export function AccountButton() {
         <div
           role="dialog"
           aria-label="Sign in"
-          className="absolute right-0 top-full mt-2 z-50 w-[272px] rounded-[2px] border border-border bg-card shadow-lg"
+          className="absolute right-0 top-full mt-2 z-50 w-[272px] rounded-card border border-border bg-tile shadow-lg"
         >
           <div className="p-5">
             <p className="font-mono text-[10px] uppercase tracking-widest text-accent mb-4">
@@ -145,7 +145,7 @@ export function AccountButton() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full border border-border bg-page text-ink font-mono text-sm px-3 py-2.5 rounded-[2px] outline-none focus:border-ink"
+                className="w-full border border-border bg-page text-ink font-mono text-sm px-3 py-2.5 rounded-control outline-none focus:border-ink"
               />
 
               <div className="flex flex-col gap-1">
@@ -156,7 +156,7 @@ export function AccountButton() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="w-full border border-border bg-page text-ink font-mono text-sm px-3 py-2.5 rounded-[2px] outline-none focus:border-ink"
+                  className="w-full border border-border bg-page text-ink font-mono text-sm px-3 py-2.5 rounded-control outline-none focus:border-ink"
                 />
                 <div className="flex justify-between items-center">
                   {error === "invalid" ? (
@@ -179,7 +179,7 @@ export function AccountButton() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-ink text-page font-mono text-sm py-2.5 rounded-[2px] hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="w-full bg-accent-bright text-[#0A0A0A] font-mono text-sm py-2.5 rounded-control hover:brightness-110 transition-[filter] disabled:opacity-50 font-semibold"
               >
                 {loading ? "Signing in..." : "Sign in →"}
               </button>

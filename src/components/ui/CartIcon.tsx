@@ -33,7 +33,7 @@ export function CartIcon() {
           ? `Cart — ${itemCount} item${itemCount !== 1 ? "s" : ""}`
           : "Cart"
       }
-      className="relative flex h-7 w-7 items-center justify-center rounded text-secondary transition-colors hover:text-primary"
+      className="relative flex h-7 w-7 items-center justify-center rounded-control text-secondary transition-colors hover:text-primary"
     >
       <BagIcon />
       {itemCount > 0 && (

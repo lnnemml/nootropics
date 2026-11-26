@@ -51,7 +51,7 @@ export default async function AccountPage() {
       {/* Referral quick link */}
       <Link
         href="/account/referrals"
-        className="flex items-center justify-between border border-border rounded-[2px] px-5 py-4 mb-8 hover:border-accent/50 transition-colors"
+        className="flex items-center justify-between border border-border rounded-control px-5 py-4 mb-8 hover:border-accent/50 transition-colors"
       >
         <div>
           <p className="font-mono text-xs text-accent uppercase tracking-widest mb-0.5">
@@ -81,7 +81,7 @@ export default async function AccountPage() {
         </div>
 
         {recentOrders.length === 0 ? (
-          <div className="border border-border rounded-[2px] px-5 py-10 text-center">
+          <div className="border border-border rounded-control px-5 py-10 text-center">
             <p className="font-mono text-xs text-ink/30">No orders yet.</p>
             <Link
               href="/products/neurodrive"
@@ -91,9 +91,9 @@ export default async function AccountPage() {
             </Link>
           </div>
         ) : (
-          <div className="border border-border rounded-[2px] overflow-hidden">
+          <div className="border border-border rounded-control overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-card border-b border-border">
+              <thead className="bg-tile border-b border-border">
                 <tr>
                   {["Order", "Date", "Product", "Total", "Status"].map((h) => (
                     <th
@@ -109,7 +109,7 @@ export default async function AccountPage() {
                 {recentOrders.map((order) => (
                   <tr
                     key={order.id}
-                    className="border-b border-border last:border-0 hover:bg-card/50 transition-colors"
+                    className="border-b border-border last:border-0 hover:bg-tile/50 transition-colors"
                   >
                     <td className="px-4 py-3">
                       <Link

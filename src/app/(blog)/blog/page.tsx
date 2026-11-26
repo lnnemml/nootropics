@@ -45,8 +45,6 @@ export default function BlogIndexPage() {
             biohacking — written for people who check primary sources.
           </p>
 
-          <div className="mt-10 border-t border-border" />
-
           {/* Article list */}
           {articles.length === 0 ? (
             <p className="mt-10 font-sans text-[15px] text-secondary">
@@ -54,12 +52,12 @@ export default function BlogIndexPage() {
               something half-sourced to fill a content calendar.
             </p>
           ) : (
-            <ul className="mt-0">
+            <ul className="mt-10 flex flex-col gap-3">
               {articles.map((article) => (
-                <li key={article.slug} className="border-b border-border">
+                <li key={article.slug}>
                   <Link
                     href={`/blog/${article.slug}`}
-                    className="group block py-8 transition-opacity hover:opacity-80"
+                    className="group tile-lift block rounded-card border border-border bg-tile p-6 md:p-7 hover:border-accent-bright/40"
                   >
                     <div className="flex items-center gap-3 mb-2">
                       <span
@@ -83,7 +81,7 @@ export default function BlogIndexPage() {
                       {article.description}
                     </p>
 
-                    <p className="mt-3 font-mono text-[10px] text-secondary">
+                    <p className="mt-3 font-mono text-[10px] text-secondary group-hover:text-accent-bright transition-colors">
                       {article.readTime} &middot; Read →
                     </p>
                   </Link>

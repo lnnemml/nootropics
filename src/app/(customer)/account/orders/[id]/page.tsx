@@ -65,7 +65,7 @@ export default async function OrderDetailPage({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Order summary */}
-        <div className="border border-border rounded-[2px] bg-card p-5">
+        <div className="border border-border rounded-card bg-tile p-5">
           <p className="font-mono text-[10px] text-ink/40 uppercase tracking-widest mb-4">
             Order summary
           </p>
@@ -99,7 +99,7 @@ export default async function OrderDetailPage({
         </div>
 
         {/* Shipping */}
-        <div className="border border-border rounded-[2px] bg-card p-5">
+        <div className="border border-border rounded-card bg-tile p-5">
           <p className="font-mono text-[10px] text-ink/40 uppercase tracking-widest mb-4">
             Shipping address
           </p>
@@ -127,7 +127,7 @@ export default async function OrderDetailPage({
 
       {/* Note */}
       {order.note && (
-        <div className="mt-4 border border-border rounded-[2px] bg-card p-5">
+        <div className="mt-4 border border-border rounded-card bg-tile p-5">
           <p className="font-mono text-[10px] text-ink/40 uppercase tracking-widest mb-3">
             Note
           </p>

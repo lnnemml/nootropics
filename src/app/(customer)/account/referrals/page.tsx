@@ -75,7 +75,7 @@ export default async function ReferralsPage() {
 
         {/* Referral code card */}
         {code ? (
-          <div className="border border-border rounded-[2px] p-6 bg-card">
+          <div className="border border-border rounded-card p-6 bg-tile">
             <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-secondary mb-4">
               Your referral code
             </p>
@@ -97,7 +97,7 @@ export default async function ReferralsPage() {
             </div>
           </div>
         ) : (
-          <div className="border border-border rounded-[2px] px-5 py-8 text-center">
+          <div className="border border-border rounded-control px-5 py-8 text-center">
             <p className="font-mono text-xs text-ink/30">
               No referral code yet — sign out and back in to generate yours.
             </p>
@@ -115,7 +115,7 @@ export default async function ReferralsPage() {
               "They get 10% off their first order",
               "You get 10% off your next order when they buy",
             ].map((text, i) => (
-              <div key={i} className="border border-border rounded-[2px] p-4">
+              <div key={i} className="border border-border rounded-control p-4">
                 <p className="font-mono text-[10px] text-accent mb-2">0{i + 1}</p>
                 <p className="font-sans text-[14px] text-primary">{text}</p>
               </div>
@@ -129,7 +129,7 @@ export default async function ReferralsPage() {
             Your rewards
           </p>
           {availableRewards.length === 0 ? (
-            <div className="border border-border rounded-[2px] px-5 py-8 text-center">
+            <div className="border border-border rounded-control px-5 py-8 text-center">
               <p className="font-mono text-xs text-ink/30">
                 Refer a friend to earn rewards.
               </p>
@@ -139,12 +139,12 @@ export default async function ReferralsPage() {
               {availableRewards.map((reward) => (
                 <div
                   key={reward.id}
-                  className="border border-border rounded-[2px] px-4 py-3 flex items-center justify-between"
+                  className="border border-border rounded-control px-4 py-3 flex items-center justify-between"
                 >
                   <p className="font-sans text-[14px] text-primary">
                     {reward.discountPct}% off your next order
                   </p>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-[2px] bg-accent/10 text-accent">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-control bg-accent/10 text-accent">
                     Available
                   </span>
                 </div>
@@ -159,15 +159,15 @@ export default async function ReferralsPage() {
             Referral history
           </p>
           {rawReferrals.length === 0 ? (
-            <div className="border border-border rounded-[2px] px-5 py-8 text-center">
+            <div className="border border-border rounded-control px-5 py-8 text-center">
               <p className="font-mono text-xs text-ink/30">
                 No referrals yet. Share your link to get started.
               </p>
             </div>
           ) : (
-            <div className="border border-border rounded-[2px] overflow-hidden">
+            <div className="border border-border rounded-control overflow-hidden">
               <table className="w-full text-sm">
-                <thead className="bg-card border-b border-border">
+                <thead className="bg-tile border-b border-border">
                   <tr>
                     {["Date", "Email", "Order status", "Reward"].map((h) => (
                       <th
@@ -206,12 +206,12 @@ export default async function ReferralsPage() {
                         </td>
                         <td className="px-4 py-3">
                           {rewardStatus === "available" && (
-                            <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-[2px] bg-accent/10 text-accent">
+                            <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-control bg-accent/10 text-accent">
                               Available
                             </span>
                           )}
                           {rewardStatus === "redeemed" && (
-                            <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-[2px] bg-raised text-secondary border border-border">
+                            <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-control bg-raised text-secondary border border-border">
                               Redeemed
                             </span>
                           )}

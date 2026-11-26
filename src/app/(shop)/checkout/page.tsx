@@ -162,7 +162,7 @@ const Field = forwardRef<HTMLInputElement, InputProps>(
         <input
           id={id}
           ref={ref}
-          className={`border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary placeholder:text-secondary focus:outline-none transition-colors ${
+          className={`border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary placeholder:text-secondary focus:outline-none transition-colors ${
             error ? "border-red-400 focus:border-red-400" : "border-border focus:border-accent"
           }`}
           {...props}
@@ -191,7 +191,7 @@ function SelectField({ label, id, error, children, ...props }: SelectProps) {
       </label>
       <select
         id={id}
-        className={`border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary focus:outline-none transition-colors appearance-none ${
+        className={`border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary focus:outline-none transition-colors appearance-none ${
           error ? "border-red-400 focus:border-red-400" : "border-border focus:border-accent"
         }`}
         {...props}
@@ -222,7 +222,7 @@ function PhoneField({ value, callingCode, error, onChange, onBlur }: PhoneFieldP
       </label>
       <div className="flex">
         {callingCode && (
-          <span className="flex items-center border border-border border-r-0 rounded-l-[2px] px-3 bg-raised font-mono text-[13px] text-secondary select-none whitespace-nowrap">
+          <span className="flex items-center border border-border border-r-0 rounded-l-control px-3 bg-raised font-mono text-[13px] text-secondary select-none whitespace-nowrap">
             +{callingCode}
           </span>
         )}
@@ -236,7 +236,7 @@ function PhoneField({ value, callingCode, error, onChange, onBlur }: PhoneFieldP
           required
           autoComplete="tel"
           placeholder={callingCode ? "" : "+1 555 000 0000"}
-          className={`flex-1 border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary placeholder:text-secondary focus:outline-none transition-colors ${
+          className={`flex-1 border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary placeholder:text-secondary focus:outline-none transition-colors ${
             callingCode ? "rounded-l-none border-l-0 focus:border-l focus:pl-[13px]" : ""
           } ${
             error ? "border-red-400 focus:border-red-400" : "border-border focus:border-accent"
@@ -264,7 +264,7 @@ function TextArea({ label, id, ...props }: TextAreaProps) {
       </label>
       <textarea
         id={id}
-        className="border border-border rounded-[2px] px-3.5 py-2.5 font-sans text-[15px] bg-card text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors resize-none"
+        className="border border-border rounded-control px-3.5 py-2.5 font-sans text-[15px] bg-tile text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors resize-none"
         {...props}
       />
     </div>
@@ -315,11 +315,11 @@ function PaymentOption({
   badge,
 }: PaymentOptionProps) {
   const cardBase =
-    "border rounded-[2px] p-4 flex items-start gap-3 transition-colors";
+    "border rounded-control p-4 flex items-start gap-3 transition-colors";
   const cardState = disabled
     ? "border-border opacity-40 cursor-not-allowed"
     : selected
-      ? "border-accent bg-card cursor-pointer"
+      ? "border-accent bg-tile cursor-pointer"
       : "border-border cursor-pointer hover:border-[rgba(46,58,60,0.35)]";
 
   return (
@@ -344,7 +344,7 @@ function PaymentOption({
           </span>
           {badge && (
             <span
-              className={`font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-[2px] ${
+              className={`font-mono text-[9px] uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-control ${
                 badge.variant === "accent"
                   ? "bg-accent/10 text-accent"
                   : "bg-raised text-secondary border border-border"
@@ -406,7 +406,7 @@ function OrderSummary({
   onApplyPromo,
 }: OrderSummaryProps) {
   return (
-    <div className="bg-card border border-border rounded-[2px] p-5 flex flex-col gap-5">
+    <div className="bg-tile border border-border rounded-card p-5 flex flex-col gap-5">
       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-secondary">
         Order summary
       </p>
@@ -434,7 +434,7 @@ function OrderSummary({
                 key={n}
                 type="button"
                 onClick={() => setQty(n)}
-                className={`w-8 h-8 rounded-[2px] font-mono text-[12px] border transition-colors ${
+                className={`w-8 h-8 rounded-control font-mono text-[12px] border transition-colors ${
                   qty === n
                     ? "border-accent bg-accent text-white"
                     : "border-border text-secondary hover:border-accent/60"
@@ -462,12 +462,12 @@ function OrderSummary({
           value={promoCode}
           onChange={(e) => setPromoCode(e.target.value)}
           placeholder="Promo code"
-          className="flex-1 border border-border rounded-[2px] px-3 py-2 font-sans text-[13px] bg-page text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors"
+          className="flex-1 border border-border rounded-control px-3 py-2 font-sans text-[13px] bg-page text-primary placeholder:text-secondary focus:outline-none focus:border-accent transition-colors"
         />
         <button
           type="button"
           onClick={onApplyPromo}
-          className="px-3 py-2 border border-border rounded-[2px] font-mono text-[11px] uppercase tracking-[0.1em] text-secondary hover:border-accent/50 transition-colors whitespace-nowrap"
+          className="px-3 py-2 border border-border rounded-control font-mono text-[11px] uppercase tracking-[0.1em] text-secondary hover:border-accent/50 transition-colors whitespace-nowrap"
         >
           Apply
         </button>
@@ -1031,7 +1031,7 @@ function CheckoutInner() {
               <div className="border-t border-border pt-6 flex flex-col gap-3">
                 <button
                   type="submit"
-                  className="w-full rounded-[2px] bg-ink px-6 py-3 font-sans text-[15px] font-medium text-page transition-opacity hover:opacity-80"
+                  className="w-full rounded-control bg-accent-bright px-6 py-3 font-sans text-[15px] text-[#0A0A0A] transition-[filter] hover:brightness-110 font-semibold"
                 >
                   {paymentMethod === "crypto"
                     ? "Request crypto invoice →"

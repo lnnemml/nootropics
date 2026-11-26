@@ -43,11 +43,11 @@ export default async function ResetPasswordPage({
           <input
             name="email" type="email" placeholder="Email"
             required autoComplete="email"
-            className="border border-border bg-card text-ink font-mono text-sm px-4 py-3 rounded-[2px] outline-none focus:border-ink"
+            className="border border-border bg-tile text-ink font-mono text-sm px-4 py-3 rounded-control outline-none focus:border-ink"
           />
           <button
             type="submit"
-            className="bg-ink text-page font-mono text-sm py-3 rounded-[2px] hover:opacity-90 transition-opacity"
+            className="bg-accent-bright text-[#0A0A0A] font-mono text-sm py-3 rounded-control hover:brightness-110 transition-[filter] font-semibold"
           >
             Send reset link →
           </button>

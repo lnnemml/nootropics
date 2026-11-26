@@ -45,7 +45,7 @@ export default async function CheckoutSuccessPage({
 
           {/* ── Account upsell — only when not signed in ──────────────── */}
           {!session?.user && (
-            <div className="mt-12 border border-border rounded-[2px] p-6 bg-card">
+            <div className="mt-12 border border-border rounded-card p-6 bg-tile">
               <p className="font-mono text-[10px] text-ink/40 uppercase tracking-widest mb-3">
                 Track your order
               </p>
@@ -55,7 +55,7 @@ export default async function CheckoutSuccessPage({
               </p>
               <Link
                 href="/auth/register"
-                className="inline-block bg-ink text-page font-mono text-sm py-2.5 px-5 rounded-[2px] hover:opacity-90 transition-opacity"
+                className="inline-block bg-accent-bright text-[#0A0A0A] font-mono text-sm py-2.5 px-5 rounded-control hover:brightness-110 transition-[filter] font-semibold"
               >
                 Create account →
               </Link>

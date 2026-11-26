@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { MiniChart } from "./MiniChart";
+import { Tile } from "./Tile";
 
 interface CardDef {
   eyebrow: string;
+  /** The "our side" card: ink tile with a teal edge */
   eyebrowAccent: boolean;
   body: string;
-  chartVariant?: "steady" | "jagged";
 }
 
 interface ContrastCardPairProps {
@@ -22,46 +22,44 @@ interface ContrastCardPairProps {
 
 export function ContrastCardPair({ eyebrow, heading, cards, footnote }: ContrastCardPairProps) {
   return (
-    <section className="bg-raised py-12 md:py-[72px]">
-      <Container>
-        <div className="mb-8 md:mb-10">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
-            {eyebrow}
-          </p>
-          <h2 className="font-sans font-semibold leading-[1.32] tracking-[-0.02em] text-ink text-[24px] md:text-[clamp(32px,2.8vw,34px)]">
+    <section className="py-16 md:py-24">
+      <Container size="wide">
+        <div className="mb-8 flex max-w-[760px] flex-col gap-3 md:mb-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-bright">{eyebrow}</p>
+          <h2 className="font-sans font-semibold leading-[1.05] tracking-[-0.03em] text-ink text-[32px] md:text-[clamp(36px,3.6vw,52px)]">
             {heading}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {cards.map((card, i) => (
-            <div
+            <Tile
               key={i}
-              className="bg-card border border-border rounded p-6 md:p-8 flex flex-col gap-5 md:gap-6"
+              variant={card.eyebrowAccent ? "raised" : "tile"}
+              className={`flex flex-col gap-4 p-7 md:p-9 ${card.eyebrowAccent ? "border-accent-bright/40!" : ""}`}
             >
               <p
                 className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-                  card.eyebrowAccent ? "text-accent" : "text-secondary"
+                  card.eyebrowAccent ? "text-accent-bright" : "text-secondary"
                 }`}
               >
                 {card.eyebrow}
               </p>
-              {card.chartVariant && <MiniChart variant={card.chartVariant} />}
-              <p className="font-sans text-[15px] leading-relaxed text-secondary">
+              <p className={`m-0 font-sans text-[16px] md:text-[17px] leading-relaxed ${card.eyebrowAccent ? "" : "text-secondary"}`}>
                 {card.body}
               </p>
-            </div>
+            </Tile>
           ))}
         </div>
 
         {footnote && (
-          <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6">
-            <span className="inline-block self-start font-mono text-[10px] uppercase tracking-[0.08em] text-secondary bg-card border border-border rounded px-2.5 py-1">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <span className="inline-block self-start rounded-full border border-border bg-tile px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-secondary">
               {footnote.citation}
             </span>
             <Link
               href={footnote.linkHref}
-              className="font-sans text-[14px] text-ink underline-offset-2 hover:underline"
+              className="font-sans text-[14px] text-accent-bright underline-offset-2 hover:underline"
             >
               {footnote.linkLabel}
             </Link>

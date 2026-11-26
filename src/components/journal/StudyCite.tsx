@@ -21,7 +21,7 @@ export function StudyCite({ children, pmid, source }: StudyCiteProps) {
   );
 
   return (
-    <div className="my-6 border-l-2 border-accent bg-raised px-5 py-4 rounded-[2px]">
+    <div className="my-6 border-l-2 border-accent bg-raised px-5 py-4 rounded-control">
       <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-secondary">
         {sourceNode}
       </p>
