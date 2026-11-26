@@ -46,8 +46,7 @@ export default async function ProductPage({
         attributes={product.hero.attributes}
         quantityOptions={product.quantityOptions}
         ctaHref="/checkout"
-        imageSrc={product.hero.imageSrc}
-        imageAlt={product.hero.imageAlt}
+        images={product.hero.images}
       />
 
       <div id="mechanism">

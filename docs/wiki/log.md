@@ -1361,3 +1361,17 @@ Phase 5 marked complete in roadmap. CLAUDE.md updated to Phase 6.
   `/admin/campaigns` renders locally: 0 contacts, 0 NORA broadcasts, 2 broadcasts on other
   segments hidden. Not run: "Sync contacts from orders" (adds real customers to Resend — Anton's
   call) and any campaign send.
+
+## [2026-11-26] phase | NeuroDrive box photo added to the product page
+
+- The retail box stock photo is now the first image in the product hero, with the bottle second.
+  Thumbnails under the main image switch between them.
+- The supplied JPG had a fake checkerboard baked in as its "transparent" background. The box was
+  cut out locally with a convex-hull mask, and the edges were eroded 3px to drop a light
+  background fringe. The result is `public/neurodrive-box.png`.
+- The first mockup Anton supplied had wrong label data (CAS, formula, IUPAC name, "HFLC"). It was
+  replaced by a corrected render: CAS 87913-26-6, C16H20BrN, 306.25 g/mol, HPLC.
+- `ProductHero` now takes `images: {src, alt}[]` (`hero.images` in `src/lib/copy/products.ts`)
+  instead of a single `imageSrc`/`imageAlt`.
+- Flagged, not fixed: the box says purity "≥ 99.2 % (HPLC)", while the site says
+  "≥98% · NMR-verified". Anton needs to pick the number the lab results support.

@@ -13,8 +13,7 @@ interface ProductHeroProps {
   attributes: string;
   quantityOptions: QuantityOption[];
   ctaHref: string;
-  imageSrc: string;
-  imageAlt: string;
+  images: { src: string; alt: string }[];
 }
 
 export function ProductHero({
@@ -24,25 +23,58 @@ export function ProductHero({
   attributes,
   quantityOptions,
   ctaHref,
-  imageSrc,
-  imageAlt,
+  images,
 }: ProductHeroProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [imageIdx, setImageIdx] = useState(0);
   const selected = quantityOptions[selectedIdx];
+  const image = images[imageIdx];
 
   return (
     <section className="py-12 md:py-[80px] bg-page">
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
-          {/* Left: product image */}
-          <div className="relative w-full aspect-[3/2] md:aspect-[4/5] rounded overflow-hidden">
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              fill
-              className="object-contain"
-              priority
-            />
+          {/* Left: product image + thumbnails */}
+          <div className="flex flex-col gap-3">
+            <div className="relative w-full aspect-[3/2] md:aspect-[4/5] rounded overflow-hidden">
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-contain"
+                priority
+              />
+            </div>
+            {images.length > 1 && (
+              <div className="flex justify-center gap-2">
+                {images.map((img, i) => {
+                  const isActive = i === imageIdx;
+                  return (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() => setImageIdx(i)}
+                      aria-label={`Show image ${i + 1}: ${img.alt}`}
+                      aria-pressed={isActive}
+                      className={[
+                        "relative h-16 w-16 rounded border bg-card overflow-hidden transition-colors cursor-pointer",
+                        isActive ? "border-ink" : "border-border hover:border-ink/30",
+                      ].join(" ")}
+                    >
+                      <Image
+                        src={img.src}
+                        alt=""
+                        fill
+                        sizes="64px"
+                        className="object-contain p-1.5"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Right: details */}
