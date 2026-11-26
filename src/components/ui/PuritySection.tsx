@@ -50,8 +50,8 @@ export function PuritySection() {
   }, [lightboxSrc]);
 
   return (
-    <section className="bg-raised py-12 md:py-[72px]">
-      <Container>
+    <section className="py-16 md:py-24">
+      <Container size="wide">
         {/* Header */}
         <div className="max-w-[680px] mx-auto text-center mb-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-3">
@@ -70,7 +70,7 @@ export function PuritySection() {
           {NMR_CARDS.map((card) => (
             <div
               key={card.imageSrc}
-              className="bg-card border border-border rounded overflow-hidden"
+              className="bg-tile border border-border rounded-card overflow-hidden tile-lift"
             >
               {/* Card header */}
               <div className="px-5 py-4 border-b border-border flex justify-between items-start">
@@ -82,14 +82,16 @@ export function PuritySection() {
                     {card.instrument}
                   </p>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] border border-border rounded px-2.5 py-1 text-secondary">
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] border border-border rounded-full px-2.5 py-1 text-secondary">
                   {card.batch}
                 </span>
               </div>
 
               {/* Image */}
-              <div
-                className="bg-page p-4 cursor-zoom-in"
+              <button
+                type="button"
+                aria-label={`Enlarge ${card.imageAlt}`}
+                className="block w-full bg-white p-4 cursor-zoom-in"
                 onClick={() => setLightboxSrc(card.imageSrc)}
               >
                 <Image
@@ -99,7 +101,7 @@ export function PuritySection() {
                   height={400}
                   className="w-full h-auto"
                 />
-              </div>
+              </button>
 
               {/* Signals */}
               <div className="px-5 py-4 font-mono text-[11px] text-secondary leading-relaxed">
@@ -110,7 +112,7 @@ export function PuritySection() {
         </div>
 
         {/* FID download block */}
-        <div className="mt-6 bg-card border border-border rounded p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="mt-4 bg-tile border border-border rounded-card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p className="font-sans text-[14px] font-medium text-ink">
               Raw FID data
@@ -125,7 +127,7 @@ export function PuritySection() {
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-border rounded px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink hover:bg-raised transition-colors"
+              className="border border-border rounded-control px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink hover:bg-raised transition-colors"
             >
               {"¹H FID .zip"}
             </a>
@@ -134,7 +136,7 @@ export function PuritySection() {
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-border rounded px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink hover:bg-raised transition-colors"
+              className="border border-border rounded-control px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink hover:bg-raised transition-colors"
             >
               {"¹³C FID .zip"}
             </a>
@@ -160,7 +162,7 @@ export function PuritySection() {
               alt="NMR spectrum enlarged view"
               width={1200}
               height={600}
-              className="w-full h-auto rounded"
+              className="w-full h-auto rounded-control bg-white"
               onClick={(e) => e.stopPropagation()}
             />
           </div>

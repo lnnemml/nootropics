@@ -18,20 +18,22 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-12 md:py-[72px] bg-page">
-      <Container>
+    <section className="py-16 md:py-24">
+      <Container size="wide" className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-secondary mb-3">
           Common questions
         </p>
         <h2 className="font-sans font-semibold tracking-[-0.02em] text-ink text-[28px] md:text-[clamp(28px,2.5vw,34px)]">
           {"Before you order."}
         </h2>
+        </div>
 
-        <div className="mt-8 md:mt-10 border-t border-border">
+        <div className="rounded-card border border-border bg-tile px-5 md:px-8">
           {items.map((item, i) => (
-            <div key={i} className="border-b border-border">
+            <div key={i} className="border-b border-border last:border-b-0">
               <button
-                className="w-full flex justify-between items-center py-5 cursor-pointer text-left"
+                className="w-full flex justify-between items-center gap-4 py-5 min-h-11 cursor-pointer text-left"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 aria-expanded={openIndex === i}
               >
@@ -39,12 +41,12 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
                   {item.q}
                 </span>
                 <span
-                  className={`text-secondary text-[14px] shrink-0 transition-transform duration-200 ${
-                    openIndex === i ? "rotate-180" : ""
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-[18px] leading-none text-accent-bright transition-transform duration-200 ${
+                    openIndex === i ? "rotate-45" : ""
                   }`}
                   aria-hidden="true"
                 >
-                  &#8964;
+                  {"+"}
                 </span>
               </button>
               {openIndex === i && (
@@ -55,7 +57,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
                   {item.journalLink && (
                     <Link
                       href="/blog"
-                      className="inline-block mt-3 font-sans text-[14px] text-ink underline-offset-2 hover:underline"
+                      className="inline-block mt-3 font-sans text-[14px] text-accent-bright underline-offset-2 hover:underline"
                     >
                       {"Read more in the Journal →"}
                     </Link>

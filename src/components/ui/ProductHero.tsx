@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, Fragment } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { Button } from "./Button";
+import { Pill } from "./Pill";
 import type { QuantityOption } from "@/lib/copy/products";
 
 interface ProductHeroProps {
@@ -15,6 +16,13 @@ interface ProductHeroProps {
   ctaHref: string;
   images: { src: string; alt: string }[];
 }
+
+const SPECS = [
+  ["PURITY", "≥98% · NMR-verified"],
+  ["LEGAL STATUS", "Non-scheduled · US · CA · EU"],
+  ["CARRIER", "Pharmaceutical-grade MCT"],
+  ["DOSE", "40–80 mg · calibrated dropper"],
+] as const;
 
 export function ProductHero({
   eyebrow,
@@ -31,24 +39,25 @@ export function ProductHero({
   const image = images[imageIdx];
 
   return (
-    <section className="py-12 md:py-[80px] bg-page">
-      <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start">
+    <section className="pt-4 md:pt-6">
+      <Container size="wide">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Left: product image + thumbnails */}
-          <div className="flex flex-col gap-3">
-            <div className="relative w-full aspect-[3/2] md:aspect-[4/5] rounded overflow-hidden">
+          <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-5 overflow-hidden rounded-card border border-border bg-ink p-6 dark:bg-raised md:min-h-[600px]">
+            <div aria-hidden="true" className="glow-radial absolute h-[70%] w-[70%] rounded-full" />
+            <div className="relative h-[340px] w-full md:h-[480px]">
               <Image
                 key={image.src}
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-contain"
-                priority
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                className="anim-fade object-contain"
+                preload
               />
             </div>
             {images.length > 1 && (
-              <div className="flex justify-center gap-2">
+              <div className="relative flex justify-center gap-2">
                 {images.map((img, i) => {
                   const isActive = i === imageIdx;
                   return (
@@ -59,17 +68,11 @@ export function ProductHero({
                       aria-label={`Show image ${i + 1}: ${img.alt}`}
                       aria-pressed={isActive}
                       className={[
-                        "relative h-16 w-16 rounded border bg-card overflow-hidden transition-colors cursor-pointer",
-                        isActive ? "border-ink" : "border-border hover:border-ink/30",
+                        "relative h-16 w-16 cursor-pointer overflow-hidden rounded-control border bg-[#0A0A0A]/30 transition-colors",
+                        isActive ? "border-accent-bright" : "border-[#FAFAF7]/20 hover:border-[#FAFAF7]/50",
                       ].join(" ")}
                     >
-                      <Image
-                        src={img.src}
-                        alt=""
-                        fill
-                        sizes="64px"
-                        className="object-contain p-1.5"
-                      />
+                      <Image src={img.src} alt="" fill sizes="64px" className="object-contain p-1.5" />
                     </button>
                   );
                 })}
@@ -78,53 +81,35 @@ export function ProductHero({
           </div>
 
           {/* Right: details */}
-          <div className="flex flex-col gap-0 md:py-4">
-            {/* 1. Eyebrow */}
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
-              {eyebrow}
-            </p>
+          <div className="flex flex-col rounded-card border border-border bg-tile p-7 md:p-10">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">{eyebrow}</p>
 
-            {/* 2. Product name */}
-            <h1 className="mt-4 font-sans font-semibold tracking-[-0.025em] text-ink text-[36px] md:text-[clamp(44px,4vw,56px)] leading-[1.05]">
+            <h1 className="mt-4 font-sans font-semibold tracking-[-0.035em] text-ink text-[44px] md:text-[clamp(52px,4.6vw,68px)] leading-none">
               {name}
             </h1>
 
-            {/* 3. Subhead */}
-            <p className="mt-4 max-w-[460px] font-sans text-[16px] md:text-[17px] text-primary leading-[1.55]">
+            <p className="mt-4 max-w-[460px] font-sans text-[17px] md:text-[19px] text-primary/85 leading-[1.5]">
               {subhead}
             </p>
 
-            {/* 4. Attributes */}
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-secondary">
-              {attributes}
-            </p>
-
-            {/* 5. Trust spec grid */}
-            <div className="mt-5 grid gap-x-8 gap-y-2.5" style={{ gridTemplateColumns: "auto auto" }}>
-              {[
-                ["PURITY",        "≥98% · NMR-verified"],
-                ["LEGAL STATUS",  "Non-scheduled · US · CA · EU"],
-                ["CARRIER",       "Pharmaceutical-grade MCT"],
-                ["DOSE",          "40–80 mg · calibrated dropper"],
-              ].map(([label, value]) => (
-                <Fragment key={label}>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary opacity-70">
-                    {label}
-                  </span>
-                  <span className="font-mono text-[11px] text-ink">
-                    {value}
-                  </span>
-                </Fragment>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {attributes.split(" · ").map((a) => (
+                <Pill key={a}>{a}</Pill>
               ))}
             </div>
 
-            {/* 6. Divider */}
-            <div className="mt-6 mb-6 h-px bg-border" />
+            <dl className="mt-6 grid gap-x-8 gap-y-2.5" style={{ gridTemplateColumns: "auto 1fr" }}>
+              {SPECS.map(([label, value]) => (
+                <div key={label} className="contents">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary pt-0.5">{label}</dt>
+                  <dd className="m-0 font-mono text-[12px] text-ink">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            {/* 7. Quantity selector */}
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-secondary mb-3">
-              Supply
-            </p>
+            <div className="my-6 h-px bg-border" />
+
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.1em] text-secondary">{"Supply"}</p>
             <div className="grid grid-cols-3 gap-2">
               {quantityOptions.map((opt, i) => {
                 const isSelected = i === selectedIdx;
@@ -133,21 +118,22 @@ export function ProductHero({
                     key={opt.qty}
                     type="button"
                     onClick={() => setSelectedIdx(i)}
+                    aria-pressed={isSelected}
                     className={[
-                      "border rounded px-2 py-3 text-center transition-colors cursor-pointer flex flex-col items-center gap-1",
+                      "flex min-h-11 cursor-pointer flex-col items-center gap-1 rounded-control border px-2 py-3 text-center transition-colors",
                       isSelected
                         ? "border-ink bg-ink text-page"
-                        : "border-border bg-card hover:border-ink/30",
+                        : "border-border bg-transparent hover:border-ink/40",
                     ].join(" ")}
                   >
                     <span className={`font-mono text-[10px] uppercase tracking-[0.08em] ${isSelected ? "text-page/70" : "text-secondary"}`}>
                       {opt.label}
                     </span>
-                    <span className={`font-sans text-[15px] font-medium ${isSelected ? "text-page" : "text-ink"}`}>
+                    <span className={`font-sans text-[16px] font-semibold ${isSelected ? "text-page" : "text-ink"}`}>
                       {opt.price}
                     </span>
                     {opt.saveTag && (
-                      <span className={`font-mono text-[9px] ${isSelected ? "text-accent-bright" : "text-accent"}`}>
+                      <span className={`font-mono text-[10px] ${isSelected ? "text-accent-bright" : "text-accent"}`}>
                         {opt.saveTag}
                       </span>
                     )}
@@ -156,35 +142,24 @@ export function ProductHero({
               })}
             </div>
 
-            {/* 8. Selected price display */}
-            <div className="mt-5">
-              <p className="font-sans font-semibold leading-none text-ink text-[38px] md:text-[44px]">
-                {selected.price}
-              </p>
-              <p className="font-mono text-[11px] text-secondary mt-1">
-                {selected.perUnit}
-              </p>
-            </div>
-
-            {/* 9. CTA button */}
-            <div className="mt-4">
-              <Link
-                href={`${ctaHref}?qty=${selected.qty}`}
-                className="inline-block rounded bg-ink px-6 py-3 font-sans text-[15px] font-medium text-page transition-opacity hover:opacity-80"
-              >
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-sans font-semibold leading-none tracking-[-0.03em] text-ink text-[44px] md:text-[52px]">
+                  {selected.price}
+                </p>
+                <p className="mt-1 font-mono text-[12px] text-secondary">{selected.perUnit}</p>
+              </div>
+              <Button href={`${ctaHref}?qty=${selected.qty}`} size="lg">
                 {"Order NeuroDrive →"}
-              </Link>
+              </Button>
             </div>
 
-            {/* 10. Secondary link */}
-            <div className="mt-3">
-              <a
-                href="#mechanism"
-                className="font-sans text-[13px] text-secondary underline-offset-2 hover:underline cursor-pointer"
-              >
-                {"Read the mechanism ↓"}
-              </a>
-            </div>
+            <a
+              href="#mechanism"
+              className="mt-5 self-start font-sans text-[13px] text-secondary underline-offset-2 hover:text-primary hover:underline"
+            >
+              {"Read the mechanism ↓"}
+            </a>
           </div>
         </div>
       </Container>
