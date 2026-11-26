@@ -29,7 +29,7 @@ export default async function CheckoutSuccessPage({
           <p className="text-ink/70 mb-4">
             {isCrypto
               ? "Your crypto payment has been submitted. Once confirmed on the blockchain (usually 10–30 minutes), we'll ship your order within 24 hours and email you a tracking number."
-              : "We'll be in touch within one business day to arrange payment. Check your inbox for a confirmation email."}
+              : "Payment details are on their way to your inbox — USDT, Bitcoin or Litecoin, or reply to that email to arrange PayPal, SEPA/SWIFT or Western Union. Once your payment is confirmed, we ship within 24 hours."}
           </p>
           {ref && (
             <p className="font-mono text-xs text-ink/40 mb-8">

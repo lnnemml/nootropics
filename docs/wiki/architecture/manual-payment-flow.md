@@ -66,6 +66,18 @@ Backend impact (Phase 2): the `orders` table must store
 
 ## Emails (Resend)
 
+> **Current implementation (2026-11-26):** the customer emails follow isrib-next's
+> templates (`src/lib/email/templates.ts`, `send.ts`). A manual order's "Order
+> received" email carries the payment details directly: USDT (TRC-20), BTC, and LTC
+> wallet addresses from `src/lib/email/payment-details.ts`. It shows the exact USDT
+> amount and live BTC/LTC equivalents (CoinGecko, `rates.ts`, best-effort). It also
+> warns about sending on the wrong network and says "reply to arrange
+> PayPal/SEPA/SWIFT/Western Union". Crypto orders get an invoice-link email after the
+> NowPayments invoice is created. If invoice creation fails, they get the manual
+> email instead. Customer mail has `replyTo` set to `ORDERS_INBOX`. Item 1 below
+> describes the original Phase 1 plan ("a person will email about payment"), which
+> this replaced.
+
 1. **Order received** (customer, automatic on submit) — sets expectations
    clearly: order is received, payment is *not yet* processed, a person
    will email about payment within [X — Anton to set realistic SLA, e.g.

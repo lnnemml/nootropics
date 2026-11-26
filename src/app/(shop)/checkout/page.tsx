@@ -995,7 +995,7 @@ function CheckoutInner() {
                   selected={paymentMethod === "manual"}
                   onSelect={() => setPaymentMethod("manual")}
                   label="Manual arrangement"
-                  description={"We'll contact you by email — PayPal, SEPA/SWIFT, Western Union, and more"}
+                  description={"Payment details by email — USDT, BTC, LTC, or PayPal, SEPA/SWIFT, Western Union on request"}
                 />
                 <PaymentOption
                   value="card"

@@ -1,8 +1,8 @@
 "use server";
 
 import { db } from "@/lib/db";
-import { orders, referralCodes, discountLedger } from "@/lib/db/schema";
-import { sendOrderEmails } from "@/lib/email/send";
+import { orders, referralCodes, discountLedger, type NewOrder } from "@/lib/db/schema";
+import { sendCryptoOrderEmail, sendManualPaymentEmail, sendOrderEmails } from "@/lib/email/send";
 import { generateOrderNumber, deriveTrafficType } from "@/lib/order-number";
 import { createInvoice } from "@/lib/nowpayments";
 import { customerAuth } from "@/lib/customer-auth";
@@ -28,6 +28,15 @@ const QUANTITY_PRICES: Record<string, { base: number; total: number; discountPct
 };
 
 const CRYPTO_DISCOUNT_PCT = 10;
+
+// Only after a customer confirmation actually went out. Non-fatal: the order is already saved.
+async function stampConfirmationSent(orderId: string): Promise<void> {
+  try {
+    await db.update(orders).set({ confirmationEmailSentAt: new Date() }).where(eq(orders.id, orderId));
+  } catch (err) {
+    console.error("confirmationEmailSentAt stamp failed (non-fatal):", err);
+  }
+}
 
 export async function submitOrder(formData: FormData): Promise<void> {
   const raw = {
@@ -195,7 +204,7 @@ export async function submitOrder(formData: FormData): Promise<void> {
       .where(eq(discountLedger.id, discountLedgerId));
   }
 
-  await sendOrderEmails({
+  const emailOrder: NewOrder = {
     id,
     name: raw.name,
     email: raw.email,
@@ -229,7 +238,10 @@ export async function submitOrder(formData: FormData): Promise<void> {
     utmContent:  raw.utmContent  || null,
     utmTerm:     raw.utmTerm     || null,
     trafficType,
-  });
+  };
+  // Manual orders get their payment details now; crypto orders get the invoice link below.
+  const confirmationSent = await sendOrderEmails(emailOrder, pricing.total);
+  if (confirmationSent) await stampConfirmationSent(id);
 
   // ADR 0024 — the order is already saved, so a list failure must never cost the sale.
   try {
@@ -258,11 +270,18 @@ export async function submitOrder(formData: FormData): Promise<void> {
         })
         .where(eq(orders.id, id));
 
+      if (await sendCryptoOrderEmail(emailOrder, pricing.total, invoice.invoice_url)) {
+        await stampConfirmationSent(id);
+      }
       redirect(invoice.invoice_url);
     } catch (err) {
       if (isRedirectError(err)) throw err;
       console.error("NowPayments invoice creation failed:", err);
-      // Order is already saved + ops alerted — fall through to success page
+      // Order is already saved + ops alerted — email the wallet details so the buyer can still
+      // pay, then fall through to the success page.
+      if (await sendManualPaymentEmail(emailOrder, pricing.total)) {
+        await stampConfirmationSent(id);
+      }
     }
   }
 

@@ -1457,3 +1457,51 @@ Phase 5 marked complete in roadmap. CLAUDE.md updated to Phase 6.
 - **File renamed.** The image is now `public/neurodrive-box-v2.png`, so image caches (dev and
   Vercel's `/_next/image`) can't keep serving the old version. References are updated in
   `src/lib/copy/products.ts` and on the home page.
+
+## [2026-11-26] phase | Order emails ported from isrib-next, with payment details
+
+- **What changed.** NORA's customer order emails now follow isrib-next's transactional
+  templates: the same copy, structure and payment blocks, in NORA's light palette with
+  NeuroDrive branding. Files: `src/lib/email/templates.ts`, `send.ts`, plus the new
+  `payment-details.ts` and `rates.ts`.
+  - **Manual order → "Your NORA order — payment details inside".** Contents:
+    - items table, with one row per discount;
+    - shipping address;
+    - USDT (TRC-20) address with the exact amount and a wrong-network warning;
+    - BTC and LTC addresses with live CoinGecko equivalents, falling back to "check current
+      rate";
+    - "Prefer PayPal, SEPA, SWIFT, or Western Union? Reply to this email";
+    - a closing line asking for a screenshot or transaction ID.
+    Before this, the email had no payment details and said a person would get in touch within
+    one business day.
+  - **Crypto order → "Complete your NORA payment".** It carries the NowPayments invoice link and
+    is sent once the invoice exists. Before this, it said an invoice "will be sent", which was
+    wrong: the buyer is redirected to it. If invoice creation fails, the buyer gets the manual
+    email, so they can still pay.
+  - **Payment confirmed / shipped.** Both now use the isrib layout: address panel and "reply to
+    correct" for payment confirmed; tracking panel for shipped. Payment confirmed no longer
+    says "crypto".
+  - **All customer mail** has `replyTo: ORDERS_INBOX`. `confirmation_email_sent_at` is stamped
+    only after a send succeeds. Buyer-typed text is HTML-escaped.
+  - **The items table** carries the purity line "≥99.2% (HPLC) · NMR-verified".
+- **Payment details (Anton's decision, 2026-11-26).**
+  - NORA uses the **same USDT-TRC20 / BTC / LTC wallets as isrib-next**: `TDRnCa…W5re`,
+    `bc1q4u…h07m`, `ltc1q27…ewk7`.
+  - Customer replies go to **noraalliance@protonmail.com**.
+  - Both are set only in `payment-details.ts`.
+  - isrib-next has no bank/IBAN/account-holder details; PayPal, SEPA, SWIFT and Western Union
+    are arranged by reply.
+- **Deliberately kept NORA-specific.**
+  - Dispatch "within 24 hours of confirmed payment" and delivery "7–21 business days" (NORA
+    terms §5 and success page), not isrib's 1–3 / 5–12.
+  - No `/how-to-pay-crypto` link (NORA has no such page).
+  - No abandoned-checkout emails (isrib uses QStash; NORA has none).
+- **Copy aligned.** The checkout success page and the "Manual arrangement" option description now
+  say the payment details come by email.
+- **Not changed (flag).** The Terms page §4 still says "We will contact you … within one business
+  day" for manual payment. It needs updating together with legal review.
+- **Verified:**
+  - `tsc` and `next build` pass;
+  - the four customer emails were rendered with sample orders and checked in headless Chrome
+    (manual, crypto with discount, crypto with affiliate, paid, shipped).
+  - No real email was sent.
