@@ -53,7 +53,7 @@ export function PuritySection() {
     <section className="py-16 md:py-24">
       <Container size="wide">
         {/* Header */}
-        <div className="max-w-[680px] mx-auto text-center mb-10">
+        <div data-reveal className="max-w-[680px] mx-auto text-center mb-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent mb-3">
             BATCH 01 · QUALITY VERIFICATION
           </p>
@@ -70,6 +70,7 @@ export function PuritySection() {
           {NMR_CARDS.map((card) => (
             <div
               key={card.imageSrc}
+              data-reveal
               className="bg-tile border border-border rounded-card overflow-hidden tile-lift"
             >
               {/* Card header */}
@@ -112,7 +113,7 @@ export function PuritySection() {
         </div>
 
         {/* FID download block */}
-        <div className="mt-4 bg-tile border border-border rounded-card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div data-reveal className="mt-4 bg-tile border border-border rounded-card p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p className="font-sans text-[14px] font-medium text-ink">
               Raw FID data

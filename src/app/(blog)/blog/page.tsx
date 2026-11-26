@@ -54,7 +54,7 @@ export default function BlogIndexPage() {
           ) : (
             <ul className="mt-10 flex flex-col gap-3">
               {articles.map((article) => (
-                <li key={article.slug}>
+                <li key={article.slug} data-reveal>
                   <Link
                     href={`/blog/${article.slug}`}
                     className="group tile-lift block rounded-card border border-border bg-tile p-6 md:p-7 hover:border-accent-bright/40"

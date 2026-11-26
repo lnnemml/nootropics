@@ -17,6 +17,7 @@ export function Tile({
   variant = "tile",
   glow = false,
   lift = true,
+  reveal = true,
   image,
   shade = "bottom",
   as: Tag = "div",
@@ -29,6 +30,8 @@ export function Tile({
   glow?: boolean;
   /** Hover lift (disabled under reduced motion by the CSS) */
   lift?: boolean;
+  /** Scroll-in reveal (RevealObserver); off for tiles that must never be hidden */
+  reveal?: boolean;
   /** Background image for the `photo` variant; a dark gradient is laid over it for legibility */
   image?: string;
   /** Gradient direction over the photo: bottom (caption at the foot) or left (copy on the left) */
@@ -40,6 +43,7 @@ export function Tile({
   return (
     <Tag
       id={id}
+      data-reveal={reveal ? "" : undefined}
       className={[
         "rounded-card",
         VARIANTS[variant],

@@ -18,7 +18,7 @@ interface ProductHeroProps {
 }
 
 const SPECS = [
-  ["PURITY", "≥98% · NMR-verified"],
+  ["PURITY", "≥99.2% (HPLC) · NMR-verified"],
   ["LEGAL STATUS", "Non-scheduled · US · CA · EU"],
   ["CARRIER", "Pharmaceutical-grade MCT"],
   ["DOSE", "40–80 mg · calibrated dropper"],

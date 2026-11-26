@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { NavBar } from "./NavBar";
 import { Footer } from "./Footer";
+import { RevealObserver } from "./RevealObserver";
 import UTMCapture from "@/components/UTMCapture";
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           <UTMCapture />
         </Suspense>
       )}
+      {!isStandalone && <RevealObserver />}
       {!isStandalone && <NavBar />}
       <main className="flex-1">{children}</main>
       {!isStandalone && <Footer />}

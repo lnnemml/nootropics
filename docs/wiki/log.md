@@ -1418,3 +1418,31 @@ Phase 5 marked complete in roadmap. CLAUDE.md updated to Phase 6.
 - **Not verified:** reduced motion in a real browser. The rules are static CSS, but there is no
   emulation in the preview tool.
 - **Open item:** the purity number. The box says ≥99.2% HPLC, the site says ≥98% NMR.
+
+## [2026-11-26] phase | Purity set to ≥99.2%, scroll-in reveal, formula blocks aligned
+
+- **Purity.** Anton set the purity claim to the box label's number. The product hero and the
+  checkout summary now say "≥99.2% (HPLC) · NMR-verified" (previously "≥98%"). This closes the
+  open item in ADR 0025.
+- **Scroll reveal.** `src/components/layout/RevealObserver.tsx`, mounted in `MarketingShell`.
+  - Every `Tile` (opt out with `reveal={false}`), plus section headings, NMR cards, the FAQ and
+    journal items, now fades and slides in when its top passes 92% of the viewport. Blocks
+    arriving together are staggered by 90ms.
+  - Blocks that are already on screen at load are never hidden, so there's no flicker and no LCP
+    delay.
+  - The waffle cells and the chart draw-in stay paused until their tile is revealed.
+  - Skipped with reduced motion or without JS.
+  - It is driven by scroll position, not IntersectionObserver. The first version used IO and
+    left 21 blocks hidden after a jump to the bottom of the page, because IO never fires for
+    elements skipped in a single jump. The scroll check reveals everything above the line,
+    including anything that was skipped.
+- **Formula layout.** The product formula section now has matching label rows ("Composition" /
+  "Sublingual protocol"). The composition tile stretches to the height of the protocol steps
+  (verified: both columns start and end at the same height).
+- **Verified:**
+  - `next build` passes;
+  - lint is clean on the changed files;
+  - home and product at 1440 and 375, with no horizontal scroll;
+  - jump-to-bottom and partial-scroll reveal behave correctly.
+- **Not verified:** the visual feel in a real foreground browser. The preview pane was hidden,
+  so scroll events were dispatched by hand.

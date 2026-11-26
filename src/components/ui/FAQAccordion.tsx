@@ -20,7 +20,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
   return (
     <section className="py-16 md:py-24">
       <Container size="wide" className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
-        <div>
+        <div data-reveal>
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-secondary mb-3">
           Common questions
         </p>
@@ -29,7 +29,7 @@ export function FAQAccordion({ items }: FAQAccordionProps) {
         </h2>
         </div>
 
-        <div className="rounded-card border border-border bg-tile px-5 md:px-8">
+        <div data-reveal className="rounded-card border border-border bg-tile px-5 md:px-8">
           {items.map((item, i) => (
             <div key={i} className="border-b border-border last:border-b-0">
               <button

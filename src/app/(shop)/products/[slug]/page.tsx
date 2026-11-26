@@ -71,7 +71,7 @@ export default async function ProductPage({
       {/* Mechanism */}
       <section id="mechanism" className="scroll-mt-24 py-16 md:py-24">
         <Container size="wide" className="flex flex-col gap-8">
-          <div className="flex max-w-[760px] flex-col gap-3">
+          <div data-reveal className="flex max-w-[760px] flex-col gap-3">
             <p className={`${eyebrow} text-accent-bright`}>{product.contrast.eyebrow}</p>
             <h2 className="font-sans font-semibold text-ink tracking-[-0.03em] leading-[1.05] text-[32px] md:text-[clamp(36px,3.6vw,52px)]">
               {product.contrast.heading}
@@ -115,44 +115,45 @@ export default async function ProductPage({
       {/* Formula */}
       <section className="pb-16 md:pb-24">
         <Container size="wide" className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
+          <div data-reveal className="flex flex-col gap-3">
             <p className={`${eyebrow} text-accent-bright`}>{"Formula"}</p>
             <h2 className="font-sans font-semibold text-ink tracking-[-0.03em] leading-[1.05] text-[32px] md:text-[clamp(36px,3.6vw,52px)]">
               {"Exactly what’s in the bottle."}
             </h2>
           </div>
+          {/* Two columns with matching label rows; the composition tile stretches to the steps' height */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.4fr]">
-            <Tile className="p-7 md:p-8">
-              <p className={`${eyebrow} mb-3 text-secondary`}>{"Composition"}</p>
-              <div className="flex flex-col divide-y divide-border">
+            <div className="flex flex-col gap-3">
+              <p className={`${eyebrow} text-secondary`}>{"Composition"}</p>
+              <Tile className="flex flex-1 flex-col divide-y divide-border px-6 py-2 md:px-7">
                 {product.formula.composition.map((row) => (
-                  <div key={row.name} className="flex items-baseline justify-between gap-4 py-3.5">
+                  <div key={row.name} className="flex flex-1 items-center justify-between gap-4 py-3.5">
                     <span className="font-sans text-[15px] text-ink">{row.name}</span>
                     <span className="font-mono text-[13px] text-secondary">{row.value}</span>
                   </div>
                 ))}
-              </div>
-            </Tile>
-            <div className="flex flex-col gap-4">
-              <p className={`${eyebrow} text-secondary lg:mt-8`}>{"Sublingual protocol"}</p>
+              </Tile>
+            </div>
+            <div className="flex flex-col gap-3">
+              <p className={`${eyebrow} text-secondary`}>{"Sublingual protocol"}</p>
               <div className="flex flex-col gap-3">
                 {product.formula.protocol.map((step, i) => (
                   <Tile key={step.text} className="flex items-center gap-5 px-6 py-5">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-control bg-accent-bright/15 font-mono text-[13px] text-accent-bright">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-accent-bright/15 font-mono text-[13px] text-accent-bright">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <p className="m-0 font-sans text-[15px] leading-relaxed text-primary/85">{step.text}</p>
                   </Tile>
                 ))}
               </div>
-              <Link
-                href={product.formula.journalHref}
-                className="self-start font-sans text-[14px] text-accent-bright underline-offset-2 hover:underline"
-              >
-                {"Clinical dosing rationale → Journal"}
-              </Link>
             </div>
           </div>
+          <Link
+            href={product.formula.journalHref}
+            className="-mt-4 self-start font-sans text-[14px] text-accent-bright underline-offset-2 hover:underline"
+          >
+            {"Clinical dosing rationale → Journal"}
+          </Link>
         </Container>
       </section>
 

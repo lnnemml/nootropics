@@ -579,7 +579,7 @@ function OrderSummary({
       <div className="flex flex-col gap-1.5 pt-1">
         {[
           "Free worldwide shipping",
-          "≥98% purity · NMR-verified",
+          "≥99.2% purity (HPLC) · NMR-verified",
           "Legal in US · CA · EU",
         ].map((item) => (
           <div key={item} className="flex items-center gap-2">

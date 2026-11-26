@@ -128,7 +128,7 @@ export default function HomePage() {
       {/* The two methods */}
       <section id="science" className="py-16 md:py-24">
         <Container size="wide" className="flex flex-col gap-8 md:gap-10">
-          <div className="flex max-w-[760px] flex-col gap-3">
+          <div data-reveal className="flex max-w-[760px] flex-col gap-3">
             <p className={`${eyebrow} text-accent-bright`}>{"The two methods"}</p>
             <h2 className="font-sans font-semibold text-ink tracking-[-0.03em] leading-[1.05] text-[32px] md:text-[clamp(36px,3.6vw,52px)]">
               {"One method compounds. The other just trends."}
@@ -182,7 +182,7 @@ export default function HomePage() {
       {/* Mission + principles */}
       <section id="mission" className="pb-16 md:pb-24">
         <Container size="wide" className="flex flex-col gap-10 md:gap-14">
-          <div className="mx-auto max-w-[900px] text-center">
+          <div data-reveal className="mx-auto max-w-[900px] text-center">
             <p className={`${eyebrow} mb-5 text-secondary`}>{"Mission"}</p>
             <p className="font-sans font-medium text-ink tracking-[-0.015em] leading-[1.3] text-[24px] md:text-[clamp(30px,3vw,40px)]">
               <span className="text-accent-bright">{"NeuroDrive"}</span>

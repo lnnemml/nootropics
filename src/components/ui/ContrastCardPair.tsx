@@ -24,7 +24,7 @@ export function ContrastCardPair({ eyebrow, heading, cards, footnote }: Contrast
   return (
     <section className="py-16 md:py-24">
       <Container size="wide">
-        <div className="mb-8 flex max-w-[760px] flex-col gap-3 md:mb-10">
+        <div data-reveal className="mb-8 flex max-w-[760px] flex-col gap-3 md:mb-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-bright">{eyebrow}</p>
           <h2 className="font-sans font-semibold leading-[1.05] tracking-[-0.03em] text-ink text-[32px] md:text-[clamp(36px,3.6vw,52px)]">
             {heading}

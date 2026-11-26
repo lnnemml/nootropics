@@ -68,8 +68,9 @@ to build a more visual, product-forward layout without inventing assets.
 - **Fix that came with it.** Google Places renders as `<gmp-place-autocomplete>`, but the CSS
   targeted the old `gmp-placeautocomplete` tag name. It now follows the theme through
   `color-scheme`.
-- **Open item.** The box label says purity "≥ 99.2 % (HPLC)", while the site says
-  "≥98% · NMR-verified". This still needs Anton's number.
+- **Purity number, resolved 2026-11-26.** The box label said "≥ 99.2 % (HPLC)" while the site
+  said "≥98% · NMR-verified". Anton chose ≥99.2%, so the site now reads "≥99.2% (HPLC) ·
+  NMR-verified" in the product hero and the checkout summary.
 
 ## Revisit if
 
