@@ -98,12 +98,13 @@ an architecture analysis, a copywriting rationale.
   [`docs/wiki/architecture/manual-payment-flow.md`](docs/wiki/architecture/manual-payment-flow.md)
   and
   [`docs/wiki/decisions/0005-manual-payment-flow.md`](docs/wiki/decisions/0005-manual-payment-flow.md).
-- **Design system is locked — implement against
-  [`docs/wiki/design/design-system.md`](docs/wiki/design/design-system.md),
-  don't invent new colors/radii/spacing per page.** Raw reference markup:
-  [`docs/raw/design/home-design-pass-1.html`](docs/raw/design/home-design-pass-1.html)
-  (open directly in a browser). Claude Design is retired from the main site
-  build loop (ADR 0007) but re-entered for `/go` visual design passes (ADR 0020).
+- **Design system: "Dark Bento" (ADR 0025) — implement against
+  [`docs/wiki/design/design-system.md`](docs/wiki/design/design-system.md)
+  using its components (`Tile`, `Button`, `Pill`, the charts) and tokens
+  (`bg-tile`, `rounded-card`, `rounded-control`); don't invent new
+  colors/radii/spacing per page.** The public site is dark by default; `/admin`
+  keeps the sharp 1–3px radius scale. Claude Design was re-entered for `/go`
+  visual design passes (ADR 0020).
   For `/go` styling, reference
   [`docs/raw/design/handoff-spec.md`](docs/raw/design/handoff-spec.md).
 - **Brand voice depends on the page — check

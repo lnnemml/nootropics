@@ -1,4 +1,88 @@
-# Design System — Locked (from Claude Design pass #1)
+# Design System — Dark Bento (ADR 0025)
+
+> **Status: current, as of 2026-11-26.** See
+> [ADR 0025](../decisions/0025-dark-bento-redesign.md). It supersedes the "locked" pass-1 system
+> below for the public site.
+>
+> - The **palette and fonts are unchanged**.
+> - **What changed:** dark by default, bento tiles, larger radii for public UI, teal primary
+>   buttons, motion, and real charts.
+> - **Where it applies:** build public pages from the components listed here, not with per-page
+>   styling.
+> - **Where it doesn't:** `/go` keeps its own extended language (bottom of this page), and
+>   `/admin` keeps the sharp 1–3px scale.
+>
+> Mockups: https://claude.ai/artifact/489mEZp9xCdgGkfwqEYeQs (artboard "A + C — Dark Bento").
+
+## Tokens added in ADR 0025 (`src/app/globals.css`)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--color-tile` (`bg-tile`) | `#FFFFFF` | `#131717` | Bento tile surface |
+| `--radius-card` (`rounded-card`) | 16px | 16px | Tiles, panels, nav bar, footer |
+| `--radius-control` (`rounded-control`) | 10px | 10px | Buttons, inputs, chips, small cards |
+
+All other color tokens keep their pass-1 values (table below). `.dark` also sets
+`color-scheme: dark`, so native controls and the Google Places widget follow the theme.
+
+**Theme default.** The inline script in `src/app/layout.tsx` adds `.dark` unless
+`localStorage.theme === "light"`. `/go`, `/admin` and `/partner` keep following the OS setting.
+
+## Components (`src/components/ui/`)
+
+- **`Tile`** — bento tile. Variants:
+  - `tile`: the default surface;
+  - `raised`: ink, for "our side" and the product stage;
+  - `accent`: teal fill, black text;
+  - `photo`: `next/image` behind a bottom or left gradient (`shade`);
+  - `outline`: dashed.
+
+  Optional `glow` (teal corner glow); `lift` is on by default.
+- **`Button`** — variants and sizes:
+  - `primary`: teal, the one main action per view;
+  - `ghost`: secondary;
+  - `light`: on photo tiles.
+
+  Sizes `sm`, `md` and `lg`. Renders `Link` or `<button>`. `buttonClasses()` exposes the classes
+  for anything that isn't a plain link or button.
+- **`Pill`** — mono chip, with an optional pulsing dot.
+- **`Ticker`** — marquee of short facts. It is `aria-hidden` (the facts appear elsewhere) and
+  stays still under reduced motion.
+- **`DayCurveChart`** (client) — a 12-hour focus curve against the reader's own baseline, with a
+  Day 1 / Week 4 toggle.
+  - The baseline label sits in the right margin, so no curve crosses it.
+  - Below 600px the chart scrolls inside its box rather than shrinking.
+  - The caption says it is a schematic, not trial data. Keep that.
+- **`PathwayDiagram`** — synthesis (tyrosine → TH ▲ → L-DOPA → dopamine) against forced release.
+  It is two tiles.
+- **`TrialWaffle`** — a 10×10 grid with 76 cells filled (728-patient RCT, PMID 21322821).
+- **Restyled to tiles:** `ProductHero`, `ContrastCardPair`, `PrincipleGrid`, `PuritySection` and
+  `FAQAccordion`.
+- **`Container`** takes `size="wide"` (max 1344px, 32px gutter) for bento grids. The default
+  (72px gutter) is still used for text-led pages.
+- **Removed:** `Hero`, `MissionStatement`, `DividerMotif`, `ReleaseCatalog`, `MiniChart` and
+  `StatChart`.
+
+## Motion rules
+
+- Every animation lives in `globals.css` inside `@media (prefers-reduced-motion: no-preference)`.
+  The classes are `anim-pulse`, `anim-bob`, `anim-draw`, `anim-fade`, `anim-cell`, `anim-path`,
+  `tile-lift` and `ticker-track`.
+- Motion should signal life (a status dot, a floating product, data drawing in), never block
+  reading. Don't animate body text.
+
+## Layout patterns
+
+- A page opens with a bento hero: a big text tile with `glow`, beside a product or visual tile.
+  A row of smaller tiles follows.
+- Section headings: a teal mono eyebrow, then an H2 at `clamp(36px,3.6vw,52px)`, weight 600,
+  tracking −0.03em.
+- Each page ends with a photo-tile CTA (`shade="left"`).
+
+---
+
+# History — pass-1 system (locked 2026-06, superseded for the public site by ADR 0025)
+
 
 > **Status: locked.** This is the canonical visual system for the entire
 > site. Claude Code should build every future page against these exact

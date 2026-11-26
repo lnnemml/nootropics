@@ -1375,3 +1375,46 @@ Phase 5 marked complete in roadmap. CLAUDE.md updated to Phase 6.
   instead of a single `imageSrc`/`imageAlt`.
 - Flagged, not fixed: the box says purity "≥ 99.2 % (HPLC)", while the site says
   "≥98% · NMR-verified". Anton needs to pick the number the lab results support.
+
+## [2026-11-26] decision | Public site redesign: "Dark Bento" (ADR 0025)
+
+- **How it was chosen.** Three directions were mocked up on a design canvas: A Dark Lab,
+  B Editorial Light, C Bento Modern (https://claude.ai/artifact/489mEZp9xCdgGkfwqEYeQs). Anton
+  picked the A + C mix.
+- **Anton's choices:**
+  - the headline "Nootropics you can fact-check.";
+  - dark by default, with the toggle kept;
+  - the whole public site in one pass.
+  - Recorded in [ADR 0025](./decisions/0025-dark-bento-redesign.md).
+- **Foundation:**
+  - new tokens: `--color-tile`, `--radius-card` (16px) and `--radius-control` (10px); admin keeps
+    the 1–3px scale;
+  - motion utilities behind `prefers-reduced-motion`;
+  - the theme script defaults public pages to dark, while `/go`, `/admin` and `/partner` keep
+    following the OS setting;
+  - `Container size="wide"`.
+- **New components:** `Tile`, `Button`, `Pill`, `Ticker`, `DayCurveChart` (Day 1 / Week 4
+  toggle, scrolls below 600px, labelled as a schematic), `PathwayDiagram` and `TrialWaffle`.
+- **Removed components:** `Hero`, `MissionStatement`, `DividerMotif`, `ReleaseCatalog`,
+  `MiniChart`, `StatChart`, and the throwaway `/test-components` page.
+- **Pages:**
+  - Home was rebuilt in NORA voice: a bento hero, ticker, two methods, a trial teaser, mission,
+    principles and a photo CTA.
+  - The product page was rebuilt: gallery stage, buy tile, mechanism charts, 76% evidence,
+    formula with protocol steps, and tiles for principles, NMR and FAQ.
+  - About, contact, legal, journal, cart, checkout and its success page, account and auth were
+    restyled. These were class changes only, with no logic touched.
+- **Fixed along the way.** The Google Places widget renders as `<gmp-place-autocomplete>`, which
+  the old CSS selector never matched. It stayed white in dark mode and now follows the theme
+  through `color-scheme`.
+- **Verified locally:**
+  - `tsc`, and `next build` passes;
+  - lint shows the same 9 pre-existing problems as before, none new;
+  - home and product at 1440 and 375, dark and light, with no horizontal scroll;
+  - the supply selector updates the price and `?qty=`; the gallery, chart toggle, FAQ, NMR
+    lightbox (incl. Esc) and mobile menu all work;
+  - checkout renders in dark, with no order submitted;
+  - `/go` and `/admin/login` are unchanged and still follow the OS setting.
+- **Not verified:** reduced motion in a real browser. The rules are static CSS, but there is no
+  emulation in the preview tool.
+- **Open item:** the purity number. The box says ≥99.2% HPLC, the site says ≥98% NMR.

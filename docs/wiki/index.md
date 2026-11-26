@@ -59,9 +59,10 @@ whole wiki.
 
 - [`design/brand-design-brief.md`](./design/brand-design-brief.md) —
   brand direction brief for Claude Design / frontend implementation
-- [`design/design-system.md`](./design/design-system.md) — **locked
-  design system** (tokens, typography, components) — implement every
-  page against this, not ad hoc per-page styling
+- [`design/design-system.md`](./design/design-system.md) — **current
+  design system: Dark Bento (ADR 0025)**. It covers tokens, components (Tile, Button, charts) and
+  motion rules; the pass-1 system is kept below it as history. Implement every page against it,
+  not with ad hoc per-page styling.
 - [`design/design-tokens.md`](./design/design-tokens.md) — **authoritative
   color palette**, extracted directly from the existing logo + product
   label (supersedes the earlier color-temperature instinct)
@@ -118,6 +119,9 @@ whole wiki.
   — admin panel ported from isrib-next: BI dashboard, password + jose login (NextAuth admin removed,
   `src/proxy.ts`), campaigns on NORA's own Resend segment; **set ADMIN_PASSWORD/ADMIN_AUTH_SECRET
   before deploying**
+- [`decisions/0025-dark-bento-redesign.md`](./decisions/0025-dark-bento-redesign.md)
+  — public site redesign: dark by default, bento tiles, new headline "Nootropics you can
+  fact-check.", real charts (day curve, pathway, trial waffle); supersedes the pass-1 design lock
 
 ## Planning
 
