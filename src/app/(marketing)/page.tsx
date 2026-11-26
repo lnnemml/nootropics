@@ -56,7 +56,7 @@ export default function HomePage() {
             <Tile variant="raised" className="relative flex min-h-[440px] flex-col items-center justify-center gap-4 overflow-hidden p-6">
               <div aria-hidden="true" className="glow-radial absolute h-[380px] w-[380px] rounded-full" />
               <Image
-                src="/neurodrive-box.png"
+                src="/neurodrive-box-v2.png"
                 alt="NeuroDrive retail box"
                 width={583}
                 height={1149}

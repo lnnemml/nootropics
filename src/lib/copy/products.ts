@@ -71,7 +71,7 @@ const PRODUCTS: ProductData[] = [
       ctaLabel: "Place an order",
       images: [
         {
-          src: "/neurodrive-box.png",
+          src: "/neurodrive-box-v2.png",
           alt: "NeuroDrive retail box with compound data panel",
         },
         {

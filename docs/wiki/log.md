@@ -1446,3 +1446,14 @@ Phase 5 marked complete in roadmap. CLAUDE.md updated to Phase 6.
   - jump-to-bottom and partial-scroll reveal behave correctly.
 - **Not verified:** the visual feel in a real foreground browser. The preview pane was hidden,
   so scroll events were dispatched by hand.
+
+## [2026-11-26] phase | Box photo: light lid-edge lines painted out
+
+- **What was fixed.** The box render had thin light highlight lines along both folded lid edges.
+  They stood out against the dark site. They were painted over with the local box colour: each
+  pixel much brighter than its 15px median, in the lid area only, takes that median colour. The
+  white N logo, the teal dots and the "Compound data" label are masked off, and the darker fold
+  crease is kept.
+- **File renamed.** The image is now `public/neurodrive-box-v2.png`, so image caches (dev and
+  Vercel's `/_next/image`) can't keep serving the old version. References are updated in
+  `src/lib/copy/products.ts` and on the home page.
