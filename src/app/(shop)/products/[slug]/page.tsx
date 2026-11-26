@@ -128,7 +128,12 @@ export default async function ProductPage({
               <Tile className="flex flex-1 flex-col divide-y divide-border px-6 py-2 md:px-7">
                 {product.formula.composition.map((row) => (
                   <div key={row.name} className="flex flex-1 items-center justify-between gap-4 py-3.5">
-                    <span className="font-sans text-[15px] text-ink">{row.name}</span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-sans text-[15px] text-ink">{row.name}</span>
+                      {row.role && (
+                        <span className="font-sans text-[13px] leading-snug text-secondary">{row.role}</span>
+                      )}
+                    </div>
                     <span className="font-mono text-[13px] text-secondary">{row.value}</span>
                   </div>
                 ))}

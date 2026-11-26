@@ -1505,3 +1505,34 @@ Phase 5 marked complete in roadmap. CLAUDE.md updated to Phase 6.
   - the four customer emails were rendered with sample orders and checked in headless Chrome
     (manual, crypto with discount, crypto with affiliate, paid, shipped).
   - No real email was sent.
+
+## [2026-11-26] decision | Delivery angle "Pre-Dissolved Lipid Delivery" (ADR 0026)
+
+- **Ask (Anton).** Position the MCT + Tween 80 formula as "micellar", a unique mechanism.
+- **Science check (PubMed).**
+  - At 0.1%, Tween 80 is above its CMC (~0.0015%) once diluted in saliva, so micelles do
+    form. Anton was right on that point.
+  - But ~1 mg Tween 80 per 80 mg bromantane gives ~340 drug molecules per surfactant molecule.
+    Micelles can hold ~0.03% of a dose at most.
+  - In the bottle the formula is an oil solution, effectively Pouton Type I. SEDDS carry
+    20–60% surfactant.
+  - Result: "micellar formula" is rejected. The honest micelles are the ones digestion and
+    bile build from the MCT.
+- **Approved positioning.** "Pre-Dissolved Lipid Delivery": the formula arrives already
+  dissolved. It sits under synthesis-led as *how it gets there*, never above it.
+- **Code.**
+  - `products.ts`: principle card 3 is now "Arrives already dissolved", replacing "Sublingual
+    delivery" and its first-pass claim. Composition rows gained an optional `role`, rendered
+    on the product page.
+  - `/go` FAQ: added "Why drops in oil, not capsules?".
+  - Home page unchanged (NORA voice).
+- **Wiki.** ADR 0026 written; `overview.md`, `messaging-angles.md`, ADR 0022 (follow-up note)
+  and `index.md` updated.
+- **Flags.**
+  - Confirm bromantane is fully dissolved (not suspended) at 80 mg/ml.
+  - Older sublingual claims remain on `/go` (S01 "the only sublingual bromantane formula",
+    "onset 15–30 minutes") and on `/go-v2` ("crosses the mucosa directly"). They were not
+    changed here.
+- **Verified.** Product page and `/go` FAQ checked in the browser preview at desktop and 375px
+  (no horizontal scroll, no console errors). `next build` passes.
+

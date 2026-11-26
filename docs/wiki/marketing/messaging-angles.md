@@ -81,6 +81,18 @@ photos signal "supplement brand marketing" which triggers skepticism.
 See [`../decisions/0019-dr-landing-page.md`](../decisions/0019-dr-landing-page.md) for
 the full structural rationale.
 
+## Delivery angle: Pre-Dissolved Lipid Delivery (ADR 0026)
+
+A secondary mechanism, always under the synthesis-led story, never in a headline above it.
+
+- **Line:** "Bromantane barely dissolves in water. NeuroDrive arrives already dissolved in
+  MCT oil, and digesting the oil forms the micelles that carry it in."
+- **Where it lives:** the product page's third principle card, ingredient roles in the
+  composition table, and the `/go` FAQ "Why drops in oil, not capsules?".
+- **Don't say:** "micellar formula", "nano", "X× bioavailability", "faster than capsules",
+  "fully absorbed", "the only bromantane in oil". There is no own data behind them. See
+  [`../decisions/0026-pre-dissolved-lipid-delivery.md`](../decisions/0026-pre-dissolved-lipid-delivery.md).
+
 ## Related pages
 
 - [`../product/overview.md`](../product/overview.md)

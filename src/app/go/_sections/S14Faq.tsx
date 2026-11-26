@@ -25,6 +25,11 @@ const FAQ_ITEMS = [
       "Modafinil blocks dopamine reuptake. Adderall forces dopamine release. Both are stimulant mechanisms that lead to tolerance and crashes. Bromantane upregulates tyrosine hydroxylase, the enzyme responsible for dopamine production. It helps your brain make more dopamine naturally rather than depleting existing stores.",
   },
   {
+    question: "Why drops in oil, not capsules?",
+    answer:
+      "Bromantane barely dissolves in water. In a capsule or powder, it has to dissolve in your gut fluids before any of it can be absorbed, and for compounds like this that is usually the slow, unpredictable step. NeuroDrive skips it: every dose is already fully dissolved in MCT oil, with a little Tween 80 so the oil disperses instead of beading up. Once swallowed, digesting the MCT forms micelles with your own bile, and those carry the bromantane to the gut wall. This is a well-established formulation principle. We don't quote an absorption multiple, because we haven't measured one.",
+  },
+  {
     question: "When will I feel results?",
     answer:
       "Sublingual onset is typically 15 to 30 minutes. Most users report noticeable improvements in focus and motivation within the first week. Cumulative benefits build over 2 to 4 weeks of consistent use.",

@@ -36,3 +36,9 @@ neither was the old one.
 
 The formulation changes again, or a batch COA or manufacturer spec disagrees
 with these numbers.
+
+## Follow-up
+
+[ADR 0026](./0026-pre-dissolved-lipid-delivery.md) (2026-11-26) builds a customer-facing
+delivery angle on this formulation. It records why 0.1% Tween 80 does not make the formula
+"micellar", even though it sits above Tween 80's CMC.

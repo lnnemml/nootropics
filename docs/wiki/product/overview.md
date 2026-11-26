@@ -45,6 +45,14 @@ the brain's own system, not against it. See
 narrative (Soviet "actoprotector" origin, 1996 Olympic doping story,
 dopamine/anxiolytic dual action).
 
+**Second, supporting mechanism — delivery** (see
+[ADR 0026](../decisions/0026-pre-dissolved-lipid-delivery.md)): *Pre-Dissolved
+Lipid Delivery*. Bromantane barely dissolves in water; NeuroDrive arrives already
+dissolved in MCT oil, and digesting that oil forms the micelles that carry it in.
+This answers *how it gets there*; synthesis-led stays *what it does* and always
+leads. Don't call the formula "micellar": at 0.1% Tween 80 micelles form in
+saliva but can hold well under 0.1% of the dose.
+
 ## Discovery story (founder narrative angle)
 
 A "rogue neuroscientist / performance hacker" framing: researching

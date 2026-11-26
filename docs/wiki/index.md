@@ -122,6 +122,9 @@ whole wiki.
 - [`decisions/0025-dark-bento-redesign.md`](./decisions/0025-dark-bento-redesign.md)
   — public site redesign: dark by default, bento tiles, new headline "Nootropics you can
   fact-check.", real charts (day curve, pathway, trial waffle); supersedes the pass-1 design lock
+- [`decisions/0026-pre-dissolved-lipid-delivery.md`](./decisions/0026-pre-dissolved-lipid-delivery.md)
+  — second mechanism angle "Pre-Dissolved Lipid Delivery" (formula arrives dissolved; digestion
+  forms the micelles). **"Micellar formula" rejected**: 0.1% Tween 80 can carry <0.1% of the dose
 
 ## Planning
 

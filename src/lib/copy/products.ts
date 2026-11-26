@@ -1,6 +1,7 @@
 interface FormulaRow {
   name: string;
   value: string;
+  role?: string;
 }
 
 interface ProtocolStep {
@@ -110,16 +111,24 @@ const PRODUCTS: ProductData[] = [
         body: "Bromantane does not downregulate its own pathway. The effect doesn't require escalating doses to maintain.",
       },
       {
-        heading: "Sublingual delivery",
-        body: "Under-tongue absorption bypasses first-pass liver metabolism. Faster onset, less compound lost in transit.",
+        heading: "Arrives already dissolved",
+        body: "Bromantane barely dissolves in water. NeuroDrive skips that step: it arrives dissolved in MCT oil, and digesting the oil forms the micelles that carry it in.",
       },
     ],
     formula: {
       composition: [
-        { name: "Bromantane", value: "80 mg/ml" },
-        { name: "Peppermint oil", value: "0.15%" },
-        { name: "Tween 80", value: "0.1%" },
-        { name: "MCT oil (pharmaceutical grade)", value: "carrier" },
+        { name: "Bromantane", value: "80 mg/ml", role: "The active compound" },
+        { name: "Peppermint oil", value: "0.15%", role: "Flavor" },
+        {
+          name: "Tween 80",
+          value: "0.1%",
+          role: "Emulsifier — helps the oil disperse in saliva",
+        },
+        {
+          name: "MCT oil (pharmaceutical grade)",
+          value: "carrier",
+          role: "Holds the bromantane fully dissolved",
+        },
       ],
       protocol: [
         {
