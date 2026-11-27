@@ -33,14 +33,19 @@ async function sendToCustomer(to: string, subject: string, html: string): Promis
 
 // Ops alert for every new order, plus the manual-payment email for manual orders. Crypto
 // buyers get their email from sendCryptoOrderEmail once the NowPayments invoice exists.
-// Resolves to true when a customer email went out. Never throws.
-export async function sendOrderEmails(order: NewOrder, subtotalCents: number): Promise<boolean> {
+// affiliateName is for the ops alert only. Resolves to true when a customer email went out.
+// Never throws.
+export async function sendOrderEmails(
+  order: NewOrder,
+  subtotalCents: number,
+  affiliateName: string | null = null,
+): Promise<boolean> {
   const sends: Promise<unknown>[] = [
     resend.emails.send({
       from: "NORA System <system@noraalliance.com>",
       to: adminEmails(),
       subject: `[NORA] ${order.orderNumber} — ${order.name} — ${order.paymentMethod} — $${(order.totalPrice / 100).toFixed(2)}`,
-      html: orderAlertOps(order),
+      html: orderAlertOps(order, affiliateName),
     }),
   ];
   const customer = order.paymentMethod === "manual" ? sendManualPaymentEmail(order, subtotalCents) : null;

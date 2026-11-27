@@ -31,6 +31,7 @@ export async function getAffiliatesByCodes(
     .select({
       id: affiliates.id,
       code: affiliates.code,
+      name: affiliates.name,
       isActive: affiliates.isActive,
       notifyEmail: affiliates.notifyEmail,
       customerDiscountBps: affiliates.customerDiscountBps,

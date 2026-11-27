@@ -240,7 +240,7 @@ export async function submitOrder(formData: FormData): Promise<void> {
     trafficType,
   };
   // Manual orders get their payment details now; crypto orders get the invoice link below.
-  const confirmationSent = await sendOrderEmails(emailOrder, pricing.total);
+  const confirmationSent = await sendOrderEmails(emailOrder, pricing.total, attribution?.affiliate.name ?? null);
   if (confirmationSent) await stampConfirmationSent(id);
 
   // ADR 0024 — the order is already saved, so a list failure must never cost the sale.

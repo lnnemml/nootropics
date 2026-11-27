@@ -495,7 +495,32 @@ export function partnerLoginLink({
   };
 }
 
-export function orderAlertOps(order: NewOrder): string {
+const ATTRIBUTION_LABELS: Record<string, string> = {
+  link: "link (?ref cookie)",
+  code: "code (typed at checkout)",
+};
+
+// ADR 0023 — ops-only: who referred the order and what it costs. Always rendered, so a missing
+// row never has to be read as "no affiliate". Never put this in a customer email.
+function affiliateBlock(order: NewOrder, affiliateName: string | null): string {
+  const header = `<tr><td colspan="2" style="padding: 16px 0 6px; font-weight: bold; border-top: 1px solid #e5e5e0;">Affiliate</td></tr>`;
+  if (!order.affiliateId) {
+    return `${header}
+    <tr><td style="padding: 4px 0; color: #666; width: 160px;">Affiliate</td><td style="color: #999;">— (no affiliate)</td></tr>`;
+  }
+  const who = escapeHtml(`${order.promoCode ?? order.affiliateId}${affiliateName ? ` (${affiliateName})` : ""}`);
+  const source = order.attributionSource
+    ? ATTRIBUTION_LABELS[order.attributionSource] ?? escapeHtml(order.attributionSource)
+    : "—";
+  const rate = order.commissionRateSnapshotBps != null ? ` at ${order.commissionRateSnapshotBps / 100}%` : "";
+  return `${header}
+    <tr><td style="padding: 4px 0; color: #666; width: 160px;">Affiliate</td><td style="font-weight: bold; color: #1E9C78;">${who}</td></tr>
+    <tr><td style="padding: 4px 0; color: #666;">Attributed via</td><td>${source}</td></tr>
+    <tr><td style="padding: 4px 0; color: #666;">Buyer discount</td><td>${(order.affiliateDiscountBps ?? 0) / 100}% (replaces crypto/referral discounts)</td></tr>
+    <tr><td style="padding: 4px 0; color: #666;">Commission</td><td>${formatPrice(order.commissionAmountCents ?? 0)}${rate} — earned only once the order is paid</td></tr>`;
+}
+
+export function orderAlertOps(order: NewOrder, affiliateName: string | null = null): string {
   const trafficColor =
     order.trafficType === "paid" ? "#dc2626" :
     order.trafficType === "referral" ? "#1E9C78" :
@@ -530,8 +555,8 @@ export function orderAlertOps(order: NewOrder): string {
     ${order.promoCode ? `<tr><td style="padding: 6px 0; color: #666;">Promo code</td><td>${order.promoCode}</td></tr>` : ""}
     ${order.referralCodeUsed ? `<tr><td style="padding: 6px 0; color: #666;">Referral code</td><td style="color: #1E9C78;">${order.referralCodeUsed} (${order.referralDiscountPct}% off)</td></tr>` : ""}
     ${order.discountLedgerId ? `<tr><td style="padding: 6px 0; color: #666;">Reward used</td><td style="color: #1E9C78;">${order.discountLedgerId}</td></tr>` : ""}
-    ${order.affiliateId ? `<tr><td style="padding: 6px 0; color: #666;">Affiliate</td><td style="color: #1E9C78;">${order.promoCode} via ${order.attributionSource} — ${(order.affiliateDiscountBps ?? 0) / 100}% off, commission ${formatPrice(order.commissionAmountCents ?? 0)}</td></tr>` : ""}
     ${order.note ? `<tr><td style="padding: 6px 0; color: #666;">Note</td><td>${order.note}</td></tr>` : ""}
+    ${affiliateBlock(order, affiliateName)}
     ${trafficBlock}
   </table>
 </body>

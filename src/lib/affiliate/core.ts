@@ -8,6 +8,7 @@ export type CommissionState = "earned" | "void" | "pending";
 export interface AttributionAffiliate {
   id: string;
   code: string;
+  name: string;
   isActive: boolean;
   notifyEmail: string | null;
   customerDiscountBps: number;
