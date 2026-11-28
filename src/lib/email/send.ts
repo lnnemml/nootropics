@@ -112,11 +112,23 @@ export async function sendPartnerEmail(to: string, subject: string, html: string
   if (error) throw new Error(`Resend send failed: ${error.name}`);
 }
 
-export async function sendPaymentConfirmedOpsAlert(order: Order): Promise<void> {
+// paymentNote flags an accepted crypto underpayment, so the absorbed gap is visible to ops.
+export async function sendPaymentConfirmedOpsAlert(order: Order, paymentNote?: string): Promise<void> {
   await resend.emails.send({
     from: "NORA System <system@noraalliance.com>",
     to: adminEmails(),
-    subject: `✓ [NORA] ${order.orderNumber} — ${order.paymentMethod === "crypto" ? "Crypto payment" : "Manual payment"} confirmed — $${(order.totalPrice / 100).toFixed(2)}`,
-    html: orderPaymentConfirmedOps(order),
+    subject: `✓ [NORA] ${order.orderNumber} — ${order.paymentMethod === "crypto" ? "Crypto payment" : "Manual payment"} confirmed${paymentNote ? " (partial)" : ""} — $${(order.totalPrice / 100).toFixed(2)}`,
+    html: orderPaymentConfirmedOps(order, paymentNote),
   });
+}
+
+// Free-form ops alert (e.g. a NowPayments deposit that needs a human). Throws on a Resend error.
+export async function sendOpsAlert(subject: string, html: string): Promise<void> {
+  const { error } = await resend.emails.send({
+    from: "NORA System <system@noraalliance.com>",
+    to: adminEmails(),
+    subject,
+    html,
+  });
+  if (error) throw new Error(`Resend send failed: ${error.name}`);
 }

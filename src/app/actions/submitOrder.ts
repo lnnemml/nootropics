@@ -252,7 +252,8 @@ export async function submitOrder(formData: FormData): Promise<void> {
 
   if (raw.paymentMethod === "crypto") {
     try {
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://noraalliance.com";
+      // www, not the apex: the apex 308-redirects, and NowPayments does not follow a redirect on the IPN POST.
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.noraalliance.com";
       const invoice = await createInvoice({
         orderId:        id,
         orderNumber,

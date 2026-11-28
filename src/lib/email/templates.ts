@@ -452,7 +452,7 @@ export function orderShipped(
   };
 }
 
-export function orderPaymentConfirmedOps(order: Order): string {
+export function orderPaymentConfirmedOps(order: Order, paymentNote?: string): string {
   return `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
@@ -464,6 +464,7 @@ export function orderPaymentConfirmedOps(order: Order): string {
     <tr><td style="padding: 6px 0; color: #666;">Email</td><td><a href="mailto:${order.email}">${order.email}</a></td></tr>
     <tr><td style="padding: 6px 0; color: #666;">Product</td><td>${order.productSlug} × ${order.quantity}</td></tr>
     <tr><td style="padding: 6px 0; color: #666;">Total paid</td><td style="font-weight: bold; color: #1E9C78;">$${(order.totalPrice / 100).toFixed(2)}</td></tr>
+    ${paymentNote ? `<tr><td style="padding: 6px 0; color: #666;">Payment note</td><td style="color: #B45309;">${escapeHtml(paymentNote)}</td></tr>` : ""}
     <tr><td style="padding: 6px 0; color: #666;">Address</td><td>${order.address}, ${order.city}${order.stateRegion ? ", " + order.stateRegion : ""}, ${order.postalCode}, ${order.country}</td></tr>
     <tr><td style="padding: 6px 0; color: #666;">Phone</td><td>${order.phone}</td></tr>
     ${order.note ? `<tr><td style="padding: 6px 0; color: #666;">Note</td><td>${order.note}</td></tr>` : ""}
@@ -561,4 +562,39 @@ export function orderAlertOps(order: NewOrder, affiliateName: string | null = nu
   </table>
 </body>
 </html>`;
+}
+
+// A NowPayments IPN where crypto arrived but the payment is not one the webhook may mark paid
+// (wrong status, or an underpayment below tolerance). The funds may sit in NowPayments custody
+// uncredited, so a human checks the dashboard and decides.
+export function ipnDepositAlertOps(ipn: {
+  orderNumber: string | null;
+  status: string | null;
+  paymentId: string | null;
+  actuallyPaid: string | null;
+  payAmount: string | null;
+  payCurrency: string | null;
+  priceAmountUsd: string | null;
+  paidRatio: number;
+  toleranceRatio: number;
+}): { subject: string; html: string } {
+  const v = (value: string | null) => escapeHtml(value ?? "?");
+  const shortfall =
+    ipn.status === "partially_paid"
+      ? `<p>Received <strong>${(ipn.paidRatio * 100).toFixed(1)}%</strong> of the requested ${v(ipn.payAmount)} ${v(ipn.payCurrency)}, below the ${(ipn.toleranceRatio * 100).toFixed(0)}% auto-accept threshold. Decide: ask for a top-up, or refund.</p>`
+      : "";
+  return {
+    subject: `⚠ [NORA] NowPayments ${ipn.status ?? "unknown status"} with funds — ${ipn.orderNumber ?? "unknown order"}`,
+    html: `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="font-family: monospace; color: #2E3A3C; max-width: 600px; margin: 0 auto; padding: 32px 24px;">
+  <h2 style="font-size: 18px; margin-bottom: 16px; color: #B91C1C;">⚠ NowPayments deposit on a payment that was NOT auto-confirmed</h2>
+  <p>Order <strong>${v(ipn.orderNumber)}</strong> — status <strong>${v(ipn.status)}</strong></p>
+  <p>payment_id: ${v(ipn.paymentId)} · actually_paid: ${v(ipn.actuallyPaid)} ${v(ipn.payCurrency)} · expected: $${v(ipn.priceAmountUsd)}</p>
+  ${shortfall}
+  <p>The order was left unpaid. Check the NowPayments dashboard; if the money is there, mark the order paid in /admin (or open a NowPayments support ticket).</p>
+</body>
+</html>`,
+  };
 }
